@@ -37,10 +37,10 @@ SITEMAP = ROOT / "sitemap.xml"
 PYGMENTS_CSS = ROOT / "assets" / "css" / "pygments.css"
 
 SITE = "https://timursalakhetdinov.com"
-DEFAULT_OG_IMAGE = f"{SITE}/images/og-cover-v8.jpg"
+DEFAULT_OG_IMAGE = f"{SITE}/images/og-cover-v9.jpg"
 DEFAULT_OG_ALT = (
     "Social preview card with a portrait of Timur Salakhetdinov, "
-    "Data Analyst | BI, Forecasting & Applied AI."
+    "Data Analyst · BI, Forecasting & Applied AI."
 )
 DEFAULT_OG_WIDTH = "2400"
 DEFAULT_OG_HEIGHT = "1260"
