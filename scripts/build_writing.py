@@ -37,10 +37,10 @@ SITEMAP = ROOT / "sitemap.xml"
 PYGMENTS_CSS = ROOT / "assets" / "css" / "pygments.css"
 
 SITE = "https://timursalakhetdinov.com"
-DEFAULT_OG_IMAGE = f"{SITE}/images/og-cover-v7.jpg"
+DEFAULT_OG_IMAGE = f"{SITE}/images/og-cover-v8.jpg"
 DEFAULT_OG_ALT = (
     "Social preview card with a portrait of Timur Salakhetdinov, "
-    "Data Scientist & AI Engineer."
+    "Data Analyst | BI, Forecasting & Applied AI."
 )
 DEFAULT_OG_WIDTH = "2400"
 DEFAULT_OG_HEIGHT = "1260"
@@ -50,7 +50,7 @@ SECTION_INTRODUCED = "2026-10-26"
 HOME_LATEST_COUNT = 3
 WRITING_BLURB = (
     "Public notes on LLM agent systems, applied machine learning, and "
-    "time-series forecasting, from a data scientist and AI engineer in Germany."
+    "time-series forecasting, from a Data Analyst in Hamburg."
 )
 WORDS_PER_MINUTE = 220
 AUTHOR = "Timur Salakhetdinov"
@@ -958,7 +958,7 @@ def render_page(
   <a class="nav-brand" href="/" aria-label="Timur Salakhetdinov, homepage">
     <div class="nav-mark">ts</div>
     <span class="nav-name">Timur Salakhetdinov</span>
-    <span class="nav-role">/ data scientist · ai engineer</span>
+    <span class="nav-role">/ data analyst</span>
   </a>
   <nav aria-label="Sections">
     <ul class="nav-links" id="navLinks">
