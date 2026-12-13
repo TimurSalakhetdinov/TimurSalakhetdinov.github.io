@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Timur Salakhetdinov – Data Analyst · BI, Forecasting &amp; Applied AI</title>
-  <meta name="description" content="Data Analyst in Hamburg. Power BI, Prognosen in Python und angewandte KI. Ab Mai 2027 für Vollzeitstellen in Deutschland verfügbar.">
+  <meta name="description" content="Data Analyst in Hamburg mit Fokus auf Power BI, Python-Prognosen und angewandte KI, ab Mai 2027 für Vollzeitstellen in Deutschland verfügbar.">
 
   <link rel="canonical" href="https://timursalakhetdinov.com/de" />
   <link rel="alternate" hreflang="en" href="https://timursalakhetdinov.com/" />
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="de_DE" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:title" content="Timur Salakhetdinov – Data Analyst · BI, Forecasting &amp; Applied AI" />
-  <meta property="og:description" content="Data Analyst in Hamburg. Power BI, Prognosen in Python und angewandte KI. Ab Mai 2027 für Vollzeitstellen in Deutschland verfügbar." />
+  <meta property="og:description" content="Data Analyst in Hamburg mit Fokus auf Power BI, Python-Prognosen und angewandte KI, ab Mai 2027 für Vollzeitstellen in Deutschland verfügbar." />
   <meta property="og:image" content="https://timursalakhetdinov.com/images/og-cover-v9.jpg" />
   <meta property="og:image:secure_url" content="https://timursalakhetdinov.com/images/og-cover-v9.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -28,7 +28,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Timur Salakhetdinov – Data Analyst · BI, Forecasting &amp; Applied AI" />
-  <meta name="twitter:description" content="Data Analyst in Hamburg. Power BI, Prognosen in Python und angewandte KI. Ab Mai 2027 für Vollzeitstellen in Deutschland verfügbar." />
+  <meta name="twitter:description" content="Data Analyst in Hamburg mit Fokus auf Power BI, Python-Prognosen und angewandte KI, ab Mai 2027 für Vollzeitstellen in Deutschland verfügbar." />
   <meta name="twitter:image" content="https://timursalakhetdinov.com/images/og-cover-v9.jpg" />
   <meta name="twitter:image:alt" content="Social-Preview-Card mit Porträt von Timur Salakhetdinov, Data Analyst · BI, Forecasting &amp; Applied AI." />
 
@@ -41,7 +41,7 @@
       "@id": "https://timursalakhetdinov.com/#person",
       "name": "Timur Salakhetdinov",
       "jobTitle": "Data Analyst · BI, Forecasting & Applied AI",
-      "description": "Data Analyst in Hamburg. Power BI, Prognosen in Python und angewandte KI. Ab Mai 2027 für Vollzeitstellen in Deutschland verfügbar.",
+      "description": "Data Analyst in Hamburg mit Fokus auf Power BI, Python-Prognosen und angewandte KI, ab Mai 2027 für Vollzeitstellen in Deutschland verfügbar.",
       "url": "https://timursalakhetdinov.com/de",
       "image": "https://timursalakhetdinov.com/images/avatar.jpg",
       "email": "mailto:timsalakhetdinov@gmail.com",
@@ -92,7 +92,6 @@
         "Zero-Shot Forecasting",
         "Foundation Models",
         "Chronos",
-        "Chronos-2",
         "TimesFM",
         "LightGBM",
         "PyMC",
@@ -568,7 +567,7 @@
     .about-p + .about-p { margin-top: 16px; }
     .cv-table { border: 1px solid var(--rule); background: var(--bg); }
     .cv-thead {
-      display: grid; grid-template-columns: 120px 1fr 120px;
+      display: grid; grid-template-columns: 150px 1fr 120px;
       background: var(--paper); border-bottom: 1px solid var(--rule);
       padding: 10px 16px;
       font-family: var(--mono); font-size: 10px;
@@ -576,14 +575,18 @@
     }
     .cv-thead span:last-child { text-align: right; }
     .cv-row {
-      display: grid; grid-template-columns: 120px 1fr 120px;
-      gap: 16px; padding: 16px;
-      border-bottom: 1px solid var(--rule); align-items: baseline;
+      display: grid; grid-template-columns: 150px 1fr 120px;
+      gap: 16px; padding: 20px 16px;
+      border-bottom: 1px solid var(--rule); align-items: start;
     }
     .cv-row:last-child { border-bottom: none; }
-    .cv-y { font-family: var(--mono); font-size: 12px; color: var(--accent); font-variant-numeric: tabular-nums; }
-    .cv-t { font-family: var(--serif); font-size: 17px; color: var(--ink); font-weight: 400; }
-    .cv-d { font-family: var(--sans); font-size: 13px; color: var(--ink-muted); margin-top: 2px; }
+    .cv-y { font-family: var(--mono); font-size: 12px; color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 3px; }
+    .cv-t { font-family: var(--serif); font-size: 17px; line-height: 1.3; color: var(--ink); font-weight: 400; }
+    .cv-meta { font-family: var(--mono); font-size: 11.5px; line-height: 1.45; color: var(--ink-muted); margin-top: 4px; }
+    .cv-d, .cv-list { font-family: var(--sans); font-size: 14px; line-height: 1.55; color: var(--ink-soft); margin-top: 8px; max-width: 66ch; }
+    .cv-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+    .cv-list li { position: relative; padding-left: 14px; }
+    .cv-list li::before { content: "–"; position: absolute; left: 0; color: var(--accent); }
     .cv-link { color: inherit; text-decoration: none; }
     .cv-link:hover { text-decoration: underline; }
     .cv-k {
@@ -929,10 +932,11 @@
 
       .skills-grid { grid-template-columns: 1fr; }
 
-      .cv-thead { grid-template-columns: 80px 1fr; }
-      .cv-thead span:last-child { display: none; }
-      .cv-row   { grid-template-columns: 80px 1fr; }
-      .cv-row .cv-k { display: none; }
+      .cv-thead { display: none; }
+      .cv-row   { grid-template-columns: 1fr auto; padding: 18px 16px; gap: 6px 12px; }
+      .cv-row .cv-y { grid-column: 1; grid-row: 1; padding-top: 0; align-self: center; }
+      .cv-row .cv-k { display: block; grid-column: 2; grid-row: 1; align-self: center; }
+      .cv-row > div:nth-child(2) { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
 
 
       .contact-h2   { font-size: 30px; }
@@ -1026,7 +1030,7 @@
     <div>
       <div class="hero-eyebrow">§ 00 · Zusammenfassung</div>
       <h1 class="hero-h1">Data Analyst · BI, Forecasting &amp; Applied AI</h1>
-      <p class="hero-bio">Ich arbeite als Data Analyst bei InnoGames in Hamburg. Ich automatisiere Power-BI-Dashboards, entwickle Prognoseprozesse in Python und prüfe Produktänderungen mit A/B-Tests. Für meine Masterarbeit an der Leuphana habe ich eine lokale LLM-Pipeline entwickelt, um zu prüfen, ob Planungsdokumente Prognosen verbessern können. Ab Mai 2027 bin ich für Vollzeitstellen in Deutschland verfügbar.</p>
+      <p class="hero-bio">Data Analyst mit Erfahrung in Gaming, Versicherung und Telekommunikation. Derzeit arbeite ich als Werkstudent in Analytics bei InnoGames und schließe meinen M.Sc. in Management &amp; Data Science an der Leuphana Universität ab. Ich entwickle Power-BI-Dashboards, Python-Prognose-Pipelines und praxistaugliche KI-Tools für Analytics-Teams. Ab Mai 2027 suche ich in Deutschland eine Vollzeitstelle in Data, BI oder Product Analytics, Applied Data Science oder AI Engineering.</p>
       <div class="hero-stats">
         <div><div class="stat-v">10</div><div class="stat-l">Jahre in Analytics</div></div>
         <div><div class="stat-v">CFA</div><div class="stat-l">Level I bestanden (2021)</div></div>
@@ -1082,58 +1086,78 @@
         <span>Zeitraum</span><span>Stelle / Studiengang</span><span>Art</span>
       </div>
       <div class="cv-row">
-        <div class="cv-y">Nov 2025 →</div>
+        <div class="cv-y">11/2025 – heute</div>
         <div>
-          <div class="cv-t">Werkstudent Analytics · <a class="cv-link" href="https://www.innogames.com/" target="_blank" rel="noopener external">InnoGames</a></div>
-          <div class="cv-d">Hamburg, hybrid · Manuelle Excel-Prognosen durch SARIMAX-Modelle in Python ersetzt und eine Streamlit-App zur Ansicht der Prognosen entwickelt. A/B-Tests zum Onboarding in StarRocks ausgewertet und Power-BI-Dashboards erstellt. Ein Claude-Code-Plugin und einen MCP-Server für Änderungen an Power-BI-Berichten in Microsoft Fabric entwickelt.</div>
+          <div class="cv-t">Werkstudent Analytics · <a class="cv-link" href="https://www.innogames.com/" target="_blank" rel="noopener external">InnoGames GmbH</a></div>
+          <div class="cv-meta">Gaming · Hamburg, Deutschland (Hybrid)</div>
+          <ul class="cv-list">
+            <li>Ablösung manueller Excel-Prognosen für 9 Titel durch Python-SARIMAX-Modelle und eine Streamlit-App; Prognosefehler in 8 von 9 Titeln um 16 % gesenkt und Vorbereitungszeit von 2 Stunden auf 30 Min. verkürzt.</li>
+            <li>Aufbau von Power-BI-Dashboards und StarRocks-Analysen für zwei Onboarding-A/B-Tests; frühe Funnel-Abbrüche und Tracking-Fehler identifiziert, was nach Produktanpassungen die D1- und D7-Retention verbesserte.</li>
+            <li>Entwicklung eines Claude-Code-Plugins und MCP-Servers, mit dem Fachmanager Power-BI-Berichte sicher selbst anpassen können, abgesichert durch automatische DAX-Prüfungen, Tests und Schreibschutz für Produktivdaten.</li>
+          </ul>
         </div>
-        <div class="cv-k">Teilzeit</div>
+        <div class="cv-k">Werkstudent</div>
       </div>
       <div class="cv-row">
-        <div class="cv-y">2024–27</div>
+        <div class="cv-y">10/2024 – 03/2027</div>
         <div>
-          <div class="cv-t">M.Sc. Management &amp; Data Science</div>
-          <div class="cv-d"><a class="cv-link" href="https://www.leuphana.de/" target="_blank" rel="noopener external">Leuphana Universität Lüneburg</a> · Note 1,9 · Stipendiat des Deutschlandstipendiums · voraussichtl. März 2027</div>
+          <div class="cv-t">M.Sc. Management &amp; Data Science · <a class="cv-link" href="https://www.leuphana.de/" target="_blank" rel="noopener external">Leuphana Universität Lüneburg</a></div>
+          <div class="cv-meta">Lüneburg, Deutschland · voraussichtlich 03/2027</div>
+          <ul class="cv-list">
+            <li>Stipendiat des Deutschlandstipendiums, Notendurchschnitt 1,9.</li>
+            <li>Masterarbeit zu Zeitreihenprognosen mit Foundation-Modellen (TabPFN-TS, Chronos-3) und einer lokalen RAG-Pipeline zur Extraktion von Textmerkmalen aus Wiki-Dokumenten.</li>
+          </ul>
         </div>
         <div class="cv-k">Studium</div>
       </div>
       <div class="cv-row">
-        <div class="cv-y">2024–25</div>
+        <div class="cv-y">01/2024 – 10/2025</div>
         <div>
           <div class="cv-t">Data Analyst · Absolute Insurance</div>
-          <div class="cv-d">Moskau, remote · Automatisierung der Excel-basierten Finanzberichterstattung mit Power BI zur Verringerung des manuellen Aufwands für die Underwriting-Teams; Aufbau analytischer SQL-Datensätze in MS SQL Server aus Betriebs- und Schadendaten für Segmentierungs- und Preisanalysen; Segmentierung von Kundendaten mit Clustering-Modellen zur Unterstützung von Underwriting-Entscheidungen und zur Erkennung risikoreicher Vertragssegmente.</div>
+          <div class="cv-meta">Versicherung · Moskau, Russland (Remote)</div>
+          <ul class="cv-list">
+            <li>Migration der Excel-Finanzberichterstattung in automatisierte Power-BI-Dashboards für Underwriting-Teams.</li>
+            <li>Aufbau von SQL-Datensätzen in MS SQL Server aus Betriebs- und Schadendaten für Preis- und Segmentierungsanalysen.</li>
+            <li>Anwendung von Clustering-Modellen auf Vertragsdaten zur Kennzeichnung risikoreicher Segmente für das Underwriting.</li>
+          </ul>
         </div>
-        <div class="cv-k">VZ</div>
+        <div class="cv-k">Vollzeit</div>
       </div>
       <div class="cv-row">
         <div class="cv-y">2021</div>
         <div>
           <div class="cv-t">CFA Level I · CFA Institute</div>
-          <div class="cv-d">Bestanden</div>
+          <div class="cv-meta">Bestanden</div>
         </div>
         <div class="cv-k">Zertifikat</div>
       </div>
       <div class="cv-row">
-        <div class="cv-y">2019–23</div>
+        <div class="cv-y">06/2019 – 12/2023</div>
         <div>
           <div class="cv-t">Finanzanalyst · Arkada Company</div>
-          <div class="cv-d">Moskau · Telekom-Marktforschung, Finanzanalysen, Bewertung potenzieller M&amp;A-Ziele, Wettbewerbsanalysen und Entwicklung von Marketingstrategien; Unterstützung beim Start eines Start-ups durch Markteintrittsanalysen, Partner-Due-Diligence und Umsatzprognosen für Grenada, die Türkei und die VAE.</div>
+          <div class="cv-meta">Investment · Moskau, Russland (Hybrid)</div>
+          <div class="cv-d">Telekom-Marktforschung, M&amp;A-Bewertungen und Markteintrittsprognosen für einen Start-up-Launch in Grenada, der Türkei und den VAE.</div>
         </div>
-        <div class="cv-k">VZ</div>
+        <div class="cv-k">Vollzeit</div>
       </div>
       <div class="cv-row">
-        <div class="cv-y">2011–19</div>
+        <div class="cv-y">08/2011 – 05/2019</div>
         <div>
           <div class="cv-t">Marktforschungsanalyst · MTS PJSC</div>
-          <div class="cv-d">Moskau · Markt-, Wettbewerbs- und Trendanalysen für Indien, Serbien, Slowenien und Moldau zur Identifikation potenzieller M&amp;A-Ziele.</div>
+          <div class="cv-meta">Telekommunikation · Moskau, Russland (vor Ort)</div>
+          <div class="cv-d">Markt-, Wettbewerbs- und Trendanalysen für Indien, Serbien, Slowenien und Moldau zur M&amp;A-Vorauswahl.</div>
         </div>
-        <div class="cv-k">VZ</div>
+        <div class="cv-k">Vollzeit</div>
       </div>
       <div class="cv-row">
         <div class="cv-y"></div>
         <div>
-          <div class="cv-t">Ingenieur-Wirtschaftswissenschaftler, Wirtschaft &amp; Management</div>
-          <div class="cv-d">RUDN Universität, Moskau · Abschluss mit Auszeichnung · Zusatzqualifikation: Übersetzer für Fachkommunikation (Englisch) · KMK-Zeugnisbewertung (2023): deutsches Master-Niveau</div>
+          <div class="cv-t">Ingenieur-Wirtschaftswissenschaftler, Betriebswirtschaft und Management · RUDN Universität</div>
+          <div class="cv-meta">Moskau, Russland</div>
+          <ul class="cv-list">
+            <li>6-jähriges Vollzeitstudium, mit Auszeichnung.</li>
+            <li>KMK-Zeugnisbewertung (2023): entspricht deutschem Hochschulabschluss auf Master-Ebene.</li>
+          </ul>
         </div>
         <div class="cv-k">Studium</div>
       </div>
@@ -1234,7 +1258,7 @@
     <div>
       <h3 class="feat-h2">Forecasting Free-to-Play Game Revenue with Foundation Models and Agent-Compiled Text Covariates</h3>
       <p class="feat-p">
-        Meine Masterarbeit vergleicht zwei Foundation-Modelle bei 90-Tage-Prognosen. Um den Nutzen von Planungsdokumenten zu prüfen, vergleiche ich fünf Suchvarianten, prüfe strukturierte Antworten lokaler LLMs anhand der Quellpassagen und teste vier Wege, die Antworten in TabPFN-TS einzubinden. Die abschließende Auswertung steht aus.</p>
+        Meine Masterarbeit untersucht, ob Informationen aus internen Planungsdokumenten 90-Tage-Prognosen von Zeitreihen-Foundation-Modellen verbessern können. Eine lokale RAG-Pipeline findet relevante Wiki-Passagen, extrahiert strukturierte Merkmale mit Quellenprüfung und übergibt sie als Kovariaten an die Prognosemodelle. Die abschließende Auswertung steht aus.</p>
 
       <div class="methods-lbl">Methoden &amp; Stack</div>
       <div class="methods-grid">
@@ -1526,7 +1550,7 @@
         <li>Global agierende Tech-Firmen und Plattformteams in München, Hamburg, Düsseldorf und Berlin, in denen Prognosen, angewandtes ML und produktive Analytics-Lösungen produktübergreifend skalieren.</li>
         <li>Startups und Scale-ups, bei denen produktives ML und Agentensysteme das Kernprodukt bilden und kein Pilotprojekt bleiben.</li>
       </ul>
-      <p class="contact-p">Ich arbeite auf Englisch (C1, IELTS 8,0) und Deutsch (B2, C1-Kurs laufend). Meine Analytics-Erfahrung umfasst internationale Teams in Finanzwesen, Telekommunikation, Versicherung und Gaming.</p>
+      <p class="contact-p">Ich arbeite auf Englisch (C1, IELTS 8,0) und Deutsch (B2, C1-Kurs laufend). Meine Analytics-Erfahrung umfasst internationale Teams in Gaming, Versicherung und Telekommunikation.</p>
 
 
       <div class="contact-links">
