@@ -414,6 +414,13 @@
     .nav-links a:hover { color: var(--ink); }
     .nav-num { color: var(--ink-muted); }
     .nav-right { display: flex; align-items: center; gap: 20px; }
+    .nav-cv {
+      font-family: var(--mono); font-size: 11px; letter-spacing: .05em;
+      border: 1px solid var(--rule); padding: 3px 8px;
+      color: var(--ink-muted); text-decoration: none; white-space: nowrap;
+      transition: color .15s, border-color .15s;
+    }
+    .nav-cv:hover { color: var(--ink); border-color: var(--rule-strong); }
     .nav-status { display: flex; align-items: center; gap: 10px; color: var(--ink-soft); }
     .nav-dot {
       width: 6px; height: 6px; border-radius: 50%;
@@ -455,6 +462,22 @@
       font-family: var(--sans); font-size: 18px; line-height: 1.6;
       color: var(--ink-soft); margin-top: 32px; max-width: 680px;
     }
+    .hero-actions {
+      margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px 16px;
+      align-items: center; font-family: var(--mono); font-size: 12px;
+    }
+    .hero-action {
+      color: var(--ink-muted); text-decoration: none;
+      border-bottom: 1px solid var(--rule); padding-bottom: 2px;
+      transition: color .15s, border-color .15s;
+    }
+    .hero-action:hover { color: var(--accent); border-color: var(--accent); }
+    .hero-action-primary {
+      color: var(--ink); border: 1px solid var(--rule-strong);
+      background: var(--paper); padding: 6px 12px;
+    }
+    .hero-action-primary:hover { color: var(--accent); border-color: var(--accent); }
+    .stat-v-date { font-size: clamp(26px, 2.3vw, 36px); line-height: 1.15; }
     .hl { background: var(--highlight); padding: 1px 4px; }
     .hl-link { color: inherit; text-decoration: none; }
     .hl-link:hover .hl { text-decoration: underline; }
@@ -640,18 +663,16 @@
       letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted);
     }
     .skill-row {
-      display: grid; grid-template-columns: 1fr 80px;
-      align-items: center; padding: 12px 18px;
+      display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+      padding: 12px 18px;
       border-bottom: 1px solid var(--rule);
     }
     .skill-row:last-child { border-bottom: none; }
     .skill-n { font-family: var(--sans); font-size: 14px; color: var(--ink); }
-    .skill-dots { display: flex; gap: 3px; justify-content: flex-end; }
-    .dot {
-      width: 10px; height: 10px; border-radius: 1px;
-      background: var(--rule);
+    .skill-ev {
+      font-family: var(--mono); font-size: 11px; color: var(--ink-muted);
+      text-align: right;
     }
-    .dot.on { background: var(--accent); }
     .langs-row {
       margin-top: 40px; display: flex; flex-wrap: wrap; gap: 32px;
       padding-top: 24px; border-top: 1px solid var(--rule); align-items: baseline;
@@ -964,7 +985,11 @@
       .feat-h2   { font-size: 28px; }
       .sec-right { display: none; }
 
+      .nav-right { gap: 8px; }
+      .nav-cv { font-size: 10px; padding: 3px 6px; }
       .skills-grid { grid-template-columns: 1fr; }
+      .skill-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .skill-ev { text-align: left; }
 
       .cv-thead { display: none; }
       .cv-row   { grid-template-columns: 1fr auto; padding: 18px 16px; gap: 6px 12px; }
@@ -1025,11 +1050,12 @@
       <li><a href="#about"><span class="nav-num">§01</span><span>Über mich</span></a></li>
       <li><a href="#skills"><span class="nav-num">§02</span><span>Kenntnisse</span></a></li>
       <li><a href="#work"><span class="nav-num">§03</span><span>Projekte</span></a></li>
-      <li><a href="#writing" data-writing-nav><span class="nav-num">§04</span><span>Writing</span></a></li>
+      <li><a href="#writing" data-writing-nav><span class="nav-num">§04</span><span>Beiträge</span></a></li>
       <li><a href="#contact"><span class="nav-num">§05</span><span>Kontakt</span></a></li>
     </ul>
   </nav>
   <div class="nav-right">
+    <a href="/cv-de.pdf" class="nav-cv" target="_blank" rel="noopener" type="application/pdf">Lebenslauf (PDF)</a>
     <div class="lang-toggle">
       <a href="/">EN</a>
       <span class="lang-sep">·</span>
@@ -1057,18 +1083,24 @@
     <div><div class="mk">Standort</div><div class="mv">Hamburg, DE</div></div>
     <div><div class="mk">Zugehörigkeit</div><div class="mv">InnoGames · Leuphana Uni.</div></div>
     <div><div class="mk">Verfügbar</div><div class="mv">Mai 2027</div></div>
-    <div><div class="mk">Letzte Aktualisierung</div><div class="mv">14. Dezember 2026</div></div>
+    <div><div class="mk">Letzte Aktualisierung</div><div class="mv">17. Dezember 2026</div></div>
   </div>
 
   <div class="hero-body">
     <div>
       <div class="hero-eyebrow">§ 00 · Zusammenfassung</div>
       <h1 class="hero-h1">Data Analyst · BI, Forecasting &amp; Applied AI</h1>
-      <p class="hero-bio">Data Analyst mit Erfahrung in Gaming, Versicherung und Telekommunikation. Derzeit arbeite ich als Werkstudent in Analytics bei InnoGames und schließe meinen M.Sc. in Management &amp; Data Science an der Leuphana Universität ab. Ich entwickle Power-BI-Dashboards und Microsoft-Fabric-Reporting, SQL-Analysen und A/B-Tests, Python-Prognose-Pipelines sowie praxistaugliche KI-Tools für Analytics-Teams. Ab Mai 2027 suche ich in Deutschland eine Vollzeitstelle in Data, BI oder Product Analytics, Applied Data Science oder AI Engineering.</p>
+      <p class="hero-bio">Data &amp; BI Analyst mit Erfahrung in Forecasting und angewandter KI (Power BI, Microsoft Fabric, SQL, Python). Bei InnoGames habe ich manuelle Excel-Prognosen für 9 Titel durch Python-SARIMAX-Modelle und eine Streamlit-App ersetzt, den Prognosefehler in 8 von 9 Titeln um 16 % gesenkt und die Vorbereitungszeit um 75 % verkürzt (2 Stunden → 30 Min.). Ab Mai 2027 offen für Vollzeitstellen in Data, BI, Product Analytics, Applied DS und AI Engineering in Deutschland.</p>
+      <div class="hero-actions">
+        <a href="/cv-de.pdf" class="hero-action hero-action-primary" target="_blank" rel="noopener" type="application/pdf">Lebenslauf (PDF)</a>
+        <a href="mailto:timsalakhetdinov@gmail.com" class="hero-action">E-Mail</a>
+        <a href="https://www.linkedin.com/in/timursalakhetdinov" class="hero-action" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#contact" class="hero-action">Kontakt</a>
+      </div>
       <div class="hero-stats">
-        <div><div class="stat-v">10</div><div class="stat-l">Jahre in Analytics</div></div>
+        <div><div class="stat-v stat-v-date">Mai 2027</div><div class="stat-l">Vollzeit · Deutschland</div></div>
         <div><div class="stat-v">CFA</div><div class="stat-l">Level I bestanden (2021)</div></div>
-        <div><div class="stat-v">C1</div><div class="stat-l">Englisch (IELTS 8.0)</div></div>
+        <div><div class="stat-v">C1</div><div class="stat-l">Englisch (IELTS 8,0)</div></div>
         <div><div class="stat-v">B2</div><div class="stat-l">Deutsch</div><div class="stat-note">(C1-Kurs laufend)</div></div>
       </div>
     </div>
@@ -1109,9 +1141,8 @@
 
   <div class="about-body fi">
     <div>
-      <p class="about-lead">Ich arbeite im Bereich Analytics bei InnoGames in Hamburg. Dort erstelle ich Zeitreihenprognosen, werte Experimente aus und entwickle Werkzeuge für Analytics-Teams.</p>
-      <p class="about-p">Ich habe manuelle Excel-Prognosen durch SARIMAX-Modelle in Python ersetzt und eine Streamlit-App zur Ansicht der Prognosen entwickelt. Ich habe A/B-Tests zum Onboarding in StarRocks ausgewertet und Power-BI-Dashboards erstellt, die frühe Abbrüche und Tracking-Fehler sichtbar machten. Außerdem habe ich ein Claude-Code-Plugin und einen MCP-Server entwickelt, die Fachverantwortliche beim Anpassen von Power-BI-Berichten in Microsoft Fabric unterstützen. Die Werkzeuge führen automatische DAX-Prüfungen und Validierungstests durch und verhindern Schreibzugriffe auf produktive Daten.</p>
-      <p class="about-p">Meinen Master in Management &amp; Data Science an der Leuphana Universität Lüneburg schließe ich voraussichtlich im März 2027 ab. In meiner Masterarbeit untersuche ich, ob Informationen aus dem Firmen-Wiki die Prognosen von Zeitreihenmodellen verbessern können. Dafür habe ich eine lokale Pipeline entwickelt, die relevante Textstellen findet und mit einem Sprachmodell Angaben für die Prognosemodelle extrahiert. Vor meiner Tätigkeit bei InnoGames habe ich manuelles Excel-Reporting für Underwriting-Teams in Power BI überführt und in der Telekommunikationsmarktforschung und Investmentanalyse gearbeitet.</p>
+      <p class="about-lead">Bei InnoGames in Hamburg entwickle ich BI-Reporting, Zeitreihenprognosen und praxistaugliche KI-Tools für Analytics-Teams.</p>
+      <p class="about-p">Nach Stationen in der Telekommunikationsmarktforschung und Investmentanalyse wechselte ich bei Absolute Insurance in die operative BI- und SQL-Analytik und überführte manuelle Excel-Finanzberichte in Power-BI-Semantikmodelle und Underwriting-Datensätze. Bei InnoGames verbinde ich dieses BI-Fundament mit Prognose-Pipelines, Produktexperimenten und internen Tools und schließe parallel meinen M.Sc. in Management &amp; Data Science an der Leuphana Universität ab (voraussichtlich März 2027).</p>
       <p class="about-p">Ab Mai 2027 bin ich für Vollzeitstellen in Deutschland verfügbar.</p>
 </div>
 
@@ -1125,8 +1156,8 @@
           <div class="cv-t">Werkstudent Analytics · <a class="cv-link" href="https://www.innogames.com/" target="_blank" rel="noopener external">InnoGames GmbH</a></div>
           <div class="cv-meta">Gaming · Hamburg, Deutschland (Hybrid)</div>
           <ul class="cv-list">
-            <li>Ablösung manueller Excel-Prognosen für 9 Titel durch Python-SARIMAX-Modelle und eine Streamlit-App. Prognosefehler in 8 von 9 Titeln um 16 % gesenkt und Vorbereitungszeit von 2 Stunden auf 30 Min. verkürzt.</li>
-            <li>Aufbau von Power-BI-Dashboards und StarRocks-Analysen für zwei Onboarding-A/B-Tests. Frühe Funnel-Abbrüche und Tracking-Fehler identifiziert, was nach Produktanpassungen die D1- und D7-Retention verbesserte.</li>
+            <li>Ablösung manueller Excel-Prognosen für 9 Titel durch Python-SARIMAX-Modelle und eine Streamlit-App. Prognosefehler in 8 von 9 Titeln um 16 % gesenkt und Vorbereitungszeit um 75 % verkürzt (2 Stunden → 30 Min.).</li>
+            <li>Aufbau von Power-BI-Dashboards und StarRocks-Analysen für zwei Onboarding-A/B-Tests; frühe Funnel-Abbrüche und Tracking-Fehler identifiziert, die gezielte Produktanpassungen mit anschließender D1- und D7-Retention-Auswertung informierten.</li>
             <li>Entwicklung eines Claude-Code-Plugins und MCP-Servers, mit dem Fachmanager Power-BI-Berichte sicher selbst anpassen können, abgesichert durch automatische DAX-Prüfungen, Tests und Schreibschutz für Produktivdaten.</li>
           </ul>
         </div>
@@ -1209,62 +1240,52 @@
       <span class="sec-num">§ 02</span>
       <span class="sec-title">Kenntnisse</span>
     </div>
-    <span class="sec-right">Selbsteinschätzung</span>
+    <span class="sec-right">Einsatz in Praxis &amp; Projekten</span>
   </div>
 
   <div class="skills-grid fi">
     <div class="skill-group">
       <div class="skill-group-head">Sprachen</div>
-      <div class="skill-row"><span class="skill-n">SQL (MS SQL Server, Hive, StarRocks)</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></div></div>
-      <div class="skill-row"><span class="skill-n">Python (NumPy, Pandas, Scikit-Learn)</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></div></div>
+      <div class="skill-row"><span class="skill-n">SQL (MS SQL Server, Hive, StarRocks)</span><span class="skill-ev">InnoGames, Absolute Insurance</span></div>
+      <div class="skill-row"><span class="skill-n">Python (NumPy, Pandas, Scikit-Learn)</span><span class="skill-ev">InnoGames, P-008, P-009, P-011</span></div>
     </div>
 
     <div class="skill-group">
       <div class="skill-group-head">BI &amp; Plattformen</div>
-      <div class="skill-row"><span class="skill-n">Power BI (DAX, Semantic Models)</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></div></div>
-      <div class="skill-row"><span class="skill-n">Microsoft Fabric</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div></div>
-      <div class="skill-row"><span class="skill-n">Apache Superset</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div></div>
-      <div class="skill-row"><span class="skill-n">Streamlit</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div></div>
-      <div class="skill-row"><span class="skill-n">Docker</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div></div>
-      <div class="skill-row"><span class="skill-n">Git</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></div></div>
+      <div class="skill-row"><span class="skill-n">Power BI (DAX, Semantic Models)</span><span class="skill-ev">InnoGames, Absolute Insurance, P-007</span></div>
+      <div class="skill-row"><span class="skill-n">Microsoft Fabric</span><span class="skill-ev">InnoGames, P-007</span></div>
+      <div class="skill-row"><span class="skill-n">Streamlit</span><span class="skill-ev">InnoGames, P-008</span></div>
+      <div class="skill-row"><span class="skill-n">Apache Superset, Docker, Git</span><span class="skill-ev">Analytics-Workflows, P-007–P-011</span></div>
     </div>
 
     <div class="skill-group">
       <div class="skill-group-head">Methoden</div>
-      <div class="skill-row"><span class="skill-n">Zeitreihen-Forecasting</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></div></div>
-      <div class="skill-row"><span class="skill-n">A/B-Tests</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div></div>
-      <div class="skill-row"><span class="skill-n">Product Analytics</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div></div>
-      <div class="skill-row"><span class="skill-n">Kohorten- und Churn-Analyse</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></div></div>
-      <div class="skill-row"><span class="skill-n">Kundensegmentierung</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></div></div>
-      <div class="skill-row"><span class="skill-n">Finanz- &amp; Risikoanalyse</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div></div>
+      <div class="skill-row"><span class="skill-n">Zeitreihen-Forecasting</span><span class="skill-ev">InnoGames, P-009, P-011</span></div>
+      <div class="skill-row"><span class="skill-n">A/B-Tests &amp; Product Analytics</span><span class="skill-ev">InnoGames, P-010</span></div>
+      <div class="skill-row"><span class="skill-n">Kohorten-, Churn- &amp; Kundensegmentierung</span><span class="skill-ev">Absolute Insurance, P-002, P-008</span></div>
+      <div class="skill-row"><span class="skill-n">Finanz- &amp; Risikoanalyse</span><span class="skill-ev">Absolute Insurance, CFA Level I</span></div>
     </div>
 
     <div class="skill-group">
       <div class="skill-group-head">ML &amp; Forecasting</div>
-      <div class="skill-row"><span class="skill-n">SARIMAX</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div></div>
-      <div class="skill-row"><span class="skill-n">TabPFN</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></div></div>
-      <div class="skill-row"><span class="skill-n">Chronos</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div></div>
-      <div class="skill-row"><span class="skill-n">TimesFM</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div></div>
-      <div class="skill-row"><span class="skill-n">LightGBM</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div></div>
-      <div class="skill-row"><span class="skill-n">PyMC</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div></div>
-      <div class="skill-row"><span class="skill-n">PyTorch</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div></div>
+      <div class="skill-row"><span class="skill-n">SARIMAX</span><span class="skill-ev">InnoGames (9 Titel)</span></div>
+      <div class="skill-row"><span class="skill-n">TabPFN, Chronos, TimesFM</span><span class="skill-ev">P-008, P-009, P-011</span></div>
+      <div class="skill-row"><span class="skill-n">LightGBM, PyMC, PyTorch</span><span class="skill-ev">P-002, P-008, P-001</span></div>
     </div>
 
     <div class="skill-group">
       <div class="skill-group-head">LLM &amp; Agenten</div>
-      <div class="skill-row"><span class="skill-n">Claude Code (Agents, Skills, Plugins)</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></div></div>
-      <div class="skill-row"><span class="skill-n">LangGraph</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div></div>
-      <div class="skill-row"><span class="skill-n">MCP</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div></div>
-      <div class="skill-row"><span class="skill-n">Tool Calling</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div></div>
-      <div class="skill-row"><span class="skill-n">RAG</span><div class="skill-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div></div>
+      <div class="skill-row"><span class="skill-n">Claude Code (Agents, Skills, Plugins), MCP</span><span class="skill-ev">InnoGames, P-007</span></div>
+      <div class="skill-row"><span class="skill-n">RAG, Tool Calling, LangGraph</span><span class="skill-ev">P-011, P-010, P-006</span></div>
     </div>
   </div>
 
   <div class="langs-row fi">
-    <div class="langs-lbl">Gesprochene Sprachen /</div>
-    <div class="lang-item"><span class="lang-n">Englisch</span><span class="lang-l">C1 · IELTS 8.0</span></div>
+    <span class="langs-lbl">Sprachen</span>
+    <div class="lang-item"><span class="lang-n">Englisch</span><span class="lang-l">C1 (IELTS 8,0)</span></div>
     <div class="lang-item"><span class="lang-n">Deutsch</span><span class="lang-l">B2 (C1-Kurs laufend)</span></div>
     <div class="lang-item"><span class="lang-n">Russisch</span><span class="lang-l">Muttersprache</span></div>
+    <div class="lang-item"><span class="lang-n">Türkisch</span><span class="lang-l">Muttersprache</span></div>
   </div>
 </section>
 
@@ -1276,20 +1297,20 @@
       <span class="sec-title">Projekte</span>
       <h2 class="sec-h2">Ausgewählte Projekte: Prognosemodelle, Product Analytics und angewandte KI-Systeme</h2>
     </div>
-    <span class="sec-right">11 Einträge · Arbeit, Open Source &amp; Studienarbeiten</span>
+    <span class="sec-right">6 ausgewählt · 5 weitere im Archiv</span>
   </div>
 
 
   <div class="work-intro fi">
     <p class="work-intro-eyebrow">Wofür ich arbeite</p>
-    <p class="work-intro-p">Meine Arbeit umfasst BI-Reporting mit Power BI und Microsoft Fabric, Product Analytics und A/B-Tests, Zeitreihenprognosen sowie angewandte KI-Tools. Die Projekte unten reichen von Umsatzprognosen mit Foundation-Modellen und RAG über Onboarding-Analysen und ein Multi-Agenten-Toolkit bis hin zu bayesianischer Customer-Lifetime-Value-Modellierung und Wissensgraphen.</p>
+    <p class="work-intro-p">Kernprojekte aus BI-Tooling, Zeitreihen- und Kundenprognosen sowie angewandter KI. Frühere Studienarbeiten und Hackathon-Beiträge (P-001 sowie P-003 bis P-006) sind weiterhin im vollständigen Projektarchiv verfügbar.</p>
   </div>
 
   <div class="featured featured-in-work fi">
   <div class="feat-head">
     <div class="feat-head-l">
       <span class="feat-sec-label">§ Abschlussarbeit · Hauptprojekt</span>
-      <span class="feat-meta">P-011 · M.Sc. · InnoGames · Abgabe Feb. 2027</span>
+      <span class="feat-meta">P-011 · Masterarbeit · InnoGames · Abgabe Feb.–März 2027</span>
     </div>
     <span class="feat-badge">Industriepartner · InnoGames</span>
   </div>
@@ -1298,25 +1319,19 @@
     <div>
       <h3 class="feat-h2">Forecasting Free-to-Play Game Revenue with Foundation Models and Agent-Compiled Text Covariates</h3>
       <p class="feat-p">
-        Meine Masterarbeit untersucht, ob strukturierte Kovariaten aus internen Planungsdokumenten 90-Tage-Prognosen von Zeitreihen-Foundation-Modellen verbessern. Eine lokale RAG-Pipeline findet relevante Wiki-Passagen, extrahiert quellenprüfbare Merkmale und übergibt sie zusammen mit Kalenderindikatoren an die Prognosemodelle.</p>
+        Meine Masterarbeit untersucht, ob strukturierte Kovariaten aus internen Firmen-Wiki-Dokumenten 90-Tage-Umsatzprognosen von Zeitreihen-Foundation-Modellen (TabPFN-TS und Chronos-3) verbessern. Alle Details zu Retrieval, H1/H2-Versuchsdesign und statistischen Tests stehen auf der Projektseite.</p>
 
-      <div class="methods-lbl">Methoden &amp; Stack</div>
+      <div class="methods-lbl">Überblick</div>
       <div class="methods-grid">
-        <div class="mc k">Prognose</div>        <div class="mc v">Tagesumsatz über 90 Tage · DAU × ARPDAU</div>
-        <div class="mc k">Korpus</div>          <div class="mc v">Ausgewählte Wiki-Abschnitte · Stand vom Vortag · programmatischer Sprachfilter · JEV-9B (Qwen3.5-9B), zwölf Kategorien, Instanz-/Typ-Labels</div>
-        <div class="mc k">Suche</div>           <div class="mc v">BM25 · bge-m3 · RRF-Hybridsuche · Hybrid + bge-reranker-v2-m3 · Hybrid + ein Kontextsatz von Qwen · Auswahl nach Recall@6, Bericht mit nDCG@6</div>
-        <div class="mc k">Belegprüfung</div>    <div class="mc v">qwen3.8:27b Hauptantwort · gemma4:31b unabhängige Prüfung · JEV-9B bewertet Passagen · wortgetreue Zitatprüfung · zwei wechselnde Prüfmodelle</div>
-        <div class="mc k">Texteingabe</div>     <div class="mc v">Merkmalsspalten · Embedding-Spalten · trainierter Ridge-Adapter · KV-Cache-Eingriff → ARPDAU mit TabPFN-TS</div>
-        <div class="mc k">H1</div>              <div class="mc v">TabPFN-TS und Chronos-3 mit Kalendermerkmalen · Dreimonatsplan und LightGBM, ARIMA, ETS, saisonal-naive Prognose · Plan-to-Date-Fehler und täglicher MASE</div>
-        <div class="mc k">H2</div>              <div class="mc v">Ein ausgewähltes TabPFN-TS-Verfahren je auswertbarer Kombination · erweiterte Basis ohne Text, Aktivitätskennung und vertauschte Antworten · Aktivitätstage innerhalb der ersten 30 Prognosetage</div>
-        <div class="mc k">Diagnostik</div>      <div class="mc v">Obergrenze mit beobachtetem Niveau · Multiplikator je Einstufung · stationärer Bootstrap · Hansen SPA / White’s Reality Check · Holm für H1/H2</div>
-        <div class="mc k">Backtest</div>        <div class="mc v">52 monatliche Prognosen je Spiel · 28 zur Entwicklung · 24 für eine einmalige Testauswertung</div>
-        <div class="mc k">Status</div>          <div class="mc v">Studiendesign festgelegt</div>
+        <div class="mc k">Aufgabe</div>        <div class="mc v">Prüfen, ob lokale RAG-Textmerkmale 90-Tage-Tagesumsatzprognosen (DAU × ARPDAU) gegenüber Kalender-Baselines und Analystenplänen verbessern.</div>
+        <div class="mc k">Mein Beitrag</div>   <div class="mc v">Studiendesign erstellt, lokale RAG-Extraktionspipeline entwickelt und Foundation-Model-Benchmarks auf InnoGames-Daten durchgeführt.</div>
+        <div class="mc k">Zwischenstand</div>  <div class="mc v">In einer ersten Auswertung unterbot TabPFN-TS die Analystenpläne bei einem von drei getesteten Titeln um 28 %. Die finale Gesamtauswertung über alle Holdout-Zeitpunkte steht noch aus.</div>
+        <div class="mc k">Status &amp; Grenze</div> <div class="mc v">In Arbeit (Abgabe Feb.–März 2027, Abschluss voraussichtlich März 2027); finale Signifikanztests und vollständige Ergebnisse über alle Titel sind noch offen.</div>
       </div>
 
-      <div class="feat-foot">M.Sc.-Abschlussarbeit · Leuphana Universität Lüneburg · "Forecasting Free-to-Play Game Revenue with Foundation Models and Agent-Compiled Text Covariates" · Betreuer Dr. Debayan Banerjee und Jonas Scharfenberger · Studiendesign festgelegt</div>
+      <div class="feat-foot">Masterarbeit · Leuphana Universität Lüneburg · Betreuer Dr. Debayan Banerjee und Jonas Scharfenberger · In Arbeit (erste Auswertung)</div>
 
-      <a href="/projects/text-informed-forecasting-de.html" class="btn-repos feat-link">Projektseite ansehen →</a>
+      <a href="/projects/text-informed-forecasting-de.html" class="btn-repos feat-link">Vollständiges Studiendesign &amp; Methoden ansehen →</a>
     </div>
 
     <div class="diagram-panel">
@@ -1399,142 +1414,73 @@
       <span>ID</span><span>Vorschau</span><span>Titel &amp; Zusammenfassung</span><span>Jahr / Rolle</span>
     </div>
 
-    <a href="/projects/meta-game-onboarding-optimizer-de.html" class="proj-row">
-      <div><div class="proj-id">P-010</div></div>
-      <div class="proj-thumb"><img src="/images/projects/meta-game-onboarding-optimizer-ab-v2.webp" alt="Hearths of the Glen mit geöffnetem Feature-Forge-Menü für einen A/B-Playtest." width="1556" height="875" loading="lazy"></div>
-      <div>
-        <div class="proj-status">P-010 · 2026 Hackathon-Beitrag · Meta Global AI Developer Hackathon</div>
-        <h3 class="proj-h3">Meta Game Onboarding Optimizer: Agenten, die Onboarding playtesten</h3>
-        <p class="proj-blurb">Beim Meta Global AI Developer Hackathon eingereicht: ein geschlossener Kreislauf, in dem Muse-Playtester-Agenten ein Free-to-Play-Browserspiel spielen, ein Analyst Stellen markiert, an denen neue Spieler stecken bleiben, ein Designer eine Config-Änderung vorschlägt und ein Mensch diese freigeben muss, bevor ein A/B-Rerun startet.</p>
-        <div class="proj-methods"><span class="method-tag">Muse</span><span class="method-tag">SAM 3.1</span><span class="method-tag">Multi-Agent</span><span class="method-tag">Playtesting</span></div>
-      </div>
-      <div class="proj-yr-col"><div class="proj-yr">2026</div><div class="proj-role">Hackathon-Beitrag</div><div class="proj-link">Projekt ansehen →</div></div>
-    </a>
-
-    <a href="/projects/fuel-price-forecasting-de.html" class="proj-row">
-      <div><div class="proj-id">P-009</div><div class="proj-status">Prior Labs</div></div>
-      <div class="proj-thumb proj-thumb-svg"><svg viewBox="0 0 240 150" style="width:100%;height:100%;display:block;" role="img" aria-label="Kraftstoffpreisprognose: wöchentliche Preislinie mit markierten Berichtsereignissen und Prognoseband."><rect width="240" height="150" fill="#F4F4F1"/><rect x="160" y="22" width="60" height="106" fill="#E4EBF1"/><g stroke="#D7D9D7" stroke-width="1"><path d="M22 44H220M22 72H220M22 100H220"/></g><path d="M22 24V128H220" stroke="#858B91" stroke-width="1.5" fill="none"/><g stroke="#A8B6C1" stroke-width="1.5" stroke-dasharray="3 3"><path d="M58 30V128M104 30V128M136 30V128"/></g><path d="M160 70L178 64L198 58L220 52V86L198 88L178 90L160 86Z" fill="#B7CDDF"/><path d="M22 96L40 90L58 72L76 80L94 84L104 62L122 70L136 88L150 80L160 78" stroke="#555E67" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M160 78L178 76L198 72L220 69" stroke="#075593" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g fill="#075593" stroke="#F4F4F1" stroke-width="2"><circle cx="58" cy="30" r="5"/><circle cx="104" cy="30" r="5"/><circle cx="136" cy="30" r="5"/></g></svg></div>
-      <div>
-        <h3 class="proj-h3">Kraftstoffpreisprognosen mit LLM-Ereignismerkmalen</h3>
-        <p class="proj-blurb">TabPFN-3.5 Hackathon von Prior Labs: prüft, ob per LLM extrahierte Ereignismerkmale aus einem wöchentlichen Energiemarktbericht TabPFN-3.5-Benzinpreisprognosen verbessern, mit einem Placebo, das Inhalt und Zeitpunkt trennt.</p>
-        <div class="proj-methods"><span class="method-tag">TabPFN-3.5</span><span class="method-tag">LLM-Extraktion</span><span class="method-tag">Zeitreihen</span><span class="method-tag">Placebo-Test</span></div>
-      </div>
-      <div class="proj-yr-col"><div class="proj-yr">2026</div><div class="proj-role">Hackathon-Beitrag</div><div class="proj-link">Projekt ansehen →</div></div>
-    </a>
-
-    <a href="/projects/tabpfn-vs-pareto-nbd-de.html" class="proj-row">
-      <div><div class="proj-id">P-008</div><div class="proj-status">Prior Labs</div></div>
-      <div class="proj-thumb proj-thumb-svg"><svg viewBox="0 0 240 150" style="width:100%;height:100%;display:block;" role="img" aria-label="Lernkurve: Der TabPFN-Fehler sinkt mit mehr gelabelten Kunden, bis er die bayessche Pareto/NBD-Referenzlinie erreicht."><rect width="240" height="150" fill="#F4F4F1"/><g stroke="#D7D9D7" stroke-width="1"><path d="M22 44H220M22 72H220M22 100H220"/></g><path d="M22 24V128H220" stroke="#858B91" stroke-width="1.5" fill="none"/><path d="M22 92H220" stroke="#555E67" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M30 34C60 62 84 74 116 82C150 90 182 92 214 93" stroke="#A8B6C1" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M30 52C58 70 84 78 116 84C150 89 182 91 214 92" stroke="#075593" stroke-width="4" stroke-linecap="round" fill="none"/><g fill="#075593" stroke="#F4F4F1" stroke-width="2"><circle cx="30" cy="52" r="5"/><circle cx="72" cy="75" r="5"/><circle cx="116" cy="84" r="5"/><circle cx="214" cy="92" r="5"/></g></svg></div>
-      <div>
-        <h3 class="proj-h3">TabPFN-3.5 vs. bayessches Pareto/NBD</h3>
-        <p class="proj-blurb">Benchmark für den TabPFN-3.5 Hackathon von Prior Labs: Wann ein tabellarisches Foundation-Modell spezialisierte bayessche Kundenmodelle bei der Vorhersage der 90-Tage-Rückkehr schlägt, geprüft auf unberührten Holdout-Zeitpunkten mit Lernkurven und Bootstrap-Intervallen.</p>
-        <div class="proj-methods"><span class="method-tag">TabPFN-3.5</span><span class="method-tag">Pareto/NBD</span><span class="method-tag">MCMC</span><span class="method-tag">LightGBM</span></div>
-      </div>
-      <div class="proj-yr-col"><div class="proj-yr">2026</div><div class="proj-role">Hackathon-Beitrag</div><div class="proj-link">Projekt ansehen →</div></div>
-    </a>
-
     <div class="proj-row">
       <div><div class="proj-id">P-007</div><div class="proj-status">Im täglichen Einsatz</div></div>
       <div class="proj-thumb proj-thumb-svg">
         <svg viewBox="0 0 240 150" style="width:100%;height:100%;display:block;" role="img" aria-label="Power-BI-Toolkit: Berichts-Dashboard mit abgeschlossener Validierungsprüfung."><rect width="240" height="150" fill="#F4F4F1"/><rect x="18" y="19" width="194" height="112" rx="5" fill="#FFFFFF" stroke="#9CA3A8" stroke-width="1.5"/><path d="M18 39H212" stroke="#D2D6D8" stroke-width="1.5"/><g fill="#A8AEB3"><circle cx="28" cy="29" r="2.5"/><circle cx="37" cy="29" r="2.5"/><circle cx="46" cy="29" r="2.5"/></g><rect x="19" y="40" width="31" height="90" fill="#E8EBE9"/><g stroke="#9CA3A8" stroke-width="3" stroke-linecap="round"><path d="M28 54H40M28 66H40M28 78H35"/></g><rect x="62" y="51" width="62" height="20" rx="2" fill="#E4EBF1"/><rect x="133" y="51" width="62" height="20" rx="2" fill="#E4EBF1"/><path d="M63 117H194" stroke="#D2D6D8" stroke-width="1.5"/><rect x="68" y="97" width="17" height="20" rx="1" fill="#A9C0D1"/><rect x="93" y="85" width="17" height="32" rx="1" fill="#7FA4C0"/><rect x="118" y="78" width="17" height="39" rx="1" fill="#075593"/><path d="M146 100L158 87L171 92L190 78" stroke="#075593" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="208" cy="119" r="22" fill="#075593" stroke="#F4F4F1" stroke-width="4"/><path d="M198 119L205 126L218 112" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
       </div>
       <div>
+        <div class="proj-status">Im täglichen Einsatz · Zusammenarbeit zu zweit</div>
         <h3 class="proj-h3">Multi-Agenten-Toolkit für Power-BI-Report-Änderungen</h3>
-        <p class="proj-blurb">Multi-Agenten-Toolkit auf Basis von Claude Code, im ganzen Analytics-Team genutzt: Es plant, implementiert und verifiziert Power-BI-Dashboard-Änderungen in PBIP/TMDL ohne Schritt-für-Schritt-Anleitung.</p>
-        <div class="proj-methods"><span class="method-tag">Claude Code</span><span class="method-tag">Multi-Agent</span><span class="method-tag">PBIP / TMDL</span><span class="method-tag">Power BI</span></div>
+        <p class="proj-blurb">Aufgabe: Fachmanagern sichere Anpassungen an Power-BI-Berichten (PBIP/TMDL) in Microsoft Fabric ermöglichen. Mein Beitrag: In einer Zusammenarbeit zu zweit habe ich das Claude-Code-Plugin, den MCP-Server, automatische DAX-Prüfungen, Validierungstests und den Schreibschutz für Produktivdaten entwickelt. Ergebnis: Täglich im Analytics-Team im Einsatz. Grenze: Internes Firmen-Tool (Code nicht öffentlich); Änderungen bleiben durch Prüfungen und Schreibschutz abgesichert.</p>
+        <div class="proj-methods"><span class="method-tag">Claude Code</span><span class="method-tag">MCP</span><span class="method-tag">PBIP / TMDL</span><span class="method-tag">Power BI</span></div>
       </div>
       <div class="proj-yr-col"><div class="proj-yr">2026</div><div class="proj-role">Zusammenarbeit zu zweit</div></div>
     </div>
 
-    <a href="https://chef-treff.de/hackathon/" class="proj-row" target="_blank" rel="noopener external">
-      <div><div class="proj-id">P-006</div><div class="proj-status">ChefTreff AI</div></div>
-      <div class="proj-thumb">
-        <picture>
-          <source srcset="/images/thumbs/02.webp" type="image/webp">
-          <img src="/images/thumbs/02.jpeg"
-               alt="Projektvorschau für den ChefTreff AI Hackathon: Gründer-Assistent mit agentenbasierter KI."
-               width="800" height="417"
-               loading="lazy" decoding="async"
-               style="object-position: top;">
-        </picture>
-      </div>
+    <a href="/projects/tabpfn-vs-pareto-nbd-de.html" class="proj-row">
+      <div><div class="proj-id">P-008</div><div class="proj-status">Prior Labs</div></div>
+      <div class="proj-thumb proj-thumb-svg"><svg viewBox="0 0 240 150" style="width:100%;height:100%;display:block;" role="img" aria-label="Lernkurve: Der TabPFN-Fehler sinkt mit mehr gelabelten Kunden, bis er die bayessche Pareto/NBD-Referenzlinie erreicht."><rect width="240" height="150" fill="#F4F4F1"/><g stroke="#D7D9D7" stroke-width="1"><path d="M22 44H220M22 72H220M22 100H220"/></g><path d="M22 24V128H220" stroke="#858B91" stroke-width="1.5" fill="none"/><path d="M22 92H220" stroke="#555E67" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M30 34C60 62 84 74 116 82C150 90 182 92 214 93" stroke="#A8B6C1" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M30 52C58 70 84 78 116 84C150 89 182 91 214 92" stroke="#075593" stroke-width="4" stroke-linecap="round" fill="none"/><g fill="#075593" stroke="#F4F4F1" stroke-width="2"><circle cx="30" cy="52" r="5"/><circle cx="72" cy="75" r="5"/><circle cx="116" cy="84" r="5"/><circle cx="214" cy="92" r="5"/></g></svg></div>
       <div>
-        <h3 class="proj-h3">ChefTreff AI Hackathon: Gründer-Assistent</h3>
-        <p class="proj-blurb">Multi-Agenten-Assistent, der Gründerinnen und Gründer bei der Unternehmensgründung in Deutschland unterstützt: Businessplan, Marketingplan und rechtliche Dokumentation.</p>
-        <div class="proj-methods"><span class="method-tag">Multi-Agent</span><span class="method-tag">LLM</span></div>
+        <div class="proj-status">Prior Labs Hackathon · Erweitert P-002</div>
+        <h3 class="proj-h3">TabPFN-3.5 vs. bayessches Pareto/NBD</h3>
+        <p class="proj-blurb">Aufgabe: Prüfen, wann TabPFN-3.5 bayessche Pareto/NBD-Modelle bei der 90-Tage-Rückkehrprognose auf Online Retail II und CDNOW schlägt (baut auf P-002 auf). Mein Beitrag: Benchmark-Protokoll, erweiterte Features, Lernkurven (50–2.000 Kunden), Bootstrap-Intervalle und Streamlit-Workbench entwickelt. Ergebnis: Bei 3 gemeinsamen Inputs gewinnt Pareto/NBD beim Brier-Score (0,169 vs. 0,177); mit erweiterten Features rankt TabPFN-3.5 inaktive Kunden am besten (PR-AUC 0,858) und führt bei jeder Stichprobengröße. Grenze: Nicht-vertragliche Retail-Daten (Inaktivität ist kein bestätigter Churn); geringere Kalibrierung bei Basisraten-Verschiebung.</p>
+        <div class="proj-methods"><span class="method-tag">TabPFN-3.5</span><span class="method-tag">Pareto/NBD</span><span class="method-tag">MCMC</span><span class="method-tag">LightGBM</span></div>
       </div>
-      <div class="proj-yr-col"><div class="proj-yr">2026</div><div class="proj-role">Hackathon · Hamburg</div><div class="proj-link">↗ ChefTreff-Hackathon</div></div>
+      <div class="proj-yr-col"><div class="proj-yr">2026</div><div class="proj-role">Prior Labs Hackathon</div><div class="proj-link">Projekt ansehen →</div></div>
     </a>
 
-    <a href="/projects/knowledge-graph-question-answering-de.html" class="proj-row">
-      <div><div class="proj-id">P-005</div><div class="proj-status">Studienarbeit</div></div>
-      <div class="proj-thumb proj-thumb-svg"><svg viewBox="0 0 240 150" style="width:100%;height:100%;display:block;" role="img" aria-label="Fragebeantwortung über Wissensgraphen: Eine Frage führt über verknüpfte Entitäten zu einer geprüften Antwort."><rect width="240" height="150" fill="#F4F4F1"/><path d="M28 63L68 88L45 121M68 88L109 64M68 88L103 121" fill="none" stroke="#9CA8B2" stroke-width="2.5"/><g fill="#DCE6ED" stroke="#075593" stroke-width="2"><circle cx="28" cy="63" r="9"/><circle cx="45" cy="121" r="9"/><circle cx="109" cy="64" r="9"/><circle cx="103" cy="121" r="9"/></g><circle cx="68" cy="88" r="13" fill="#075593"/><rect x="20" y="17" width="67" height="32" rx="7" fill="#FFFFFF" stroke="#9CA3A8" stroke-width="1.5"/><path d="M40 49L34 56V49" fill="#FFFFFF" stroke="#9CA3A8" stroke-width="1.5"/><path d="M48 28C48 21 61 21 61 28C61 33 54 32 54 37" fill="none" stroke="#075593" stroke-width="3" stroke-linecap="round"/><circle cx="54" cy="42" r="1.6" fill="#075593"/><path d="M85 88H130M124 82L130 88L124 94" fill="none" stroke="#075593" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="142" y="45" width="78" height="80" rx="5" fill="#FFFFFF" stroke="#9CA3A8" stroke-width="1.5"/><path d="M155 62H204M155 73H190M155 84H200" stroke="#CBD2D7" stroke-width="4" stroke-linecap="round"/><path d="M166 103L174 111L190 95" fill="none" stroke="#075593" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <a href="/projects/fuel-price-forecasting-de.html" class="proj-row">
+      <div><div class="proj-id">P-009</div><div class="proj-status">Prior Labs</div></div>
+      <div class="proj-thumb proj-thumb-svg"><svg viewBox="0 0 240 150" style="width:100%;height:100%;display:block;" role="img" aria-label="Kraftstoffpreisprognose: wöchentliche Preislinie mit markierten Berichtsereignissen und Prognoseband."><rect width="240" height="150" fill="#F4F4F1"/><rect x="160" y="22" width="60" height="106" fill="#E4EBF1"/><g stroke="#D7D9D7" stroke-width="1"><path d="M22 44H220M22 72H220M22 100H220"/></g><path d="M22 24V128H220" stroke="#858B91" stroke-width="1.5" fill="none"/><g stroke="#A8B6C1" stroke-width="1.5" stroke-dasharray="3 3"><path d="M58 30V128M104 30V128M136 30V128"/></g><path d="M160 70L178 64L198 58L220 52V86L198 88L178 90L160 86Z" fill="#B7CDDF"/><path d="M22 96L40 90L58 72L76 80L94 84L104 62L122 70L136 88L150 80L160 78" stroke="#555E67" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M160 78L178 76L198 72L220 69" stroke="#075593" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g fill="#075593" stroke="#F4F4F1" stroke-width="2"><circle cx="58" cy="30" r="5"/><circle cx="104" cy="30" r="5"/><circle cx="136" cy="30" r="5"/></g></svg></div>
       <div>
-        <h3 class="proj-h3">Knowledge Graph Question Answering</h3>
-        <p class="proj-blurb">SPARQL-basierte Fragebeantwortung über strukturierte Wissensgraphen, ermöglicht Abfragen in natürlicher Sprache über RDF-Wissensbasen.</p>
-        <div class="proj-methods"><span class="method-tag">SPARQL</span><span class="method-tag">RDF</span><span class="method-tag">NLP</span></div>
+        <div class="proj-status">Prior Labs Hackathon · Verwandt mit P-011</div>
+        <h3 class="proj-h3">Kraftstoffpreisprognosen mit LLM-Ereignismerkmalen</h3>
+        <p class="proj-blurb">Aufgabe: Prüfen, ob per LLM extrahierte Ereignismerkmale aus wöchentlichen EIA-Berichten 1–4-Wochen-Benzinpreisprognosen mit TabPFN-3.5 verbessern (29 Serien, 418 Holdout-Wochen). Mein Beitrag: Jev-Extraktionspipeline, Multi-Arm-Backtest und Placebo-Kontrolle mit vertauschten Inhalten entwickelt. Ergebnis: Ereignisspalten senkten MASE um 0,127 gegenüber reinem Timing (95-%-KI 0,050–0,209), doch das Placebo lag gleichauf (+0,013, KI −0,036 bis +0,057) – der Gewinn kam also von zusätzlichen Spalten, nicht vom Textinhalt. Grenze: Retrospektive Studie (2002–2024) mit möglichem Pretraining-Hindsight; EIA stellte den Bericht im Jan. 2024 ein.</p>
+        <div class="proj-methods"><span class="method-tag">TabPFN-3.5</span><span class="method-tag">LLM-Extraktion</span><span class="method-tag">Zeitreihen</span><span class="method-tag">Placebo-Test</span></div>
       </div>
-      <div class="proj-yr-col"><div class="proj-yr">2026</div><div class="proj-role">Teamprojekt</div><div class="proj-link">Projekt ansehen →</div></div>
+      <div class="proj-yr-col"><div class="proj-yr">2026</div><div class="proj-role">Prior Labs Hackathon</div><div class="proj-link">Projekt ansehen →</div></div>
     </a>
 
-    <a href="/projects/kvg-school-bus-routing-de.html" class="proj-row">
-      <div><div class="proj-id">P-004</div><div class="proj-status">Industriepartner</div></div>
-      <div class="proj-thumb proj-thumb-svg"><svg viewBox="0 0 240 150" style="width:100%;height:100%;display:block;" role="img" aria-label="Modellierung lokaler Buslinien: ein Linienbus auf einer Route zwischen Haltestellen."><rect width="240" height="150" fill="#F4F4F1"/><g stroke="#DFE3E1" stroke-width="8" fill="none"><path d="M12 36H227M30 7V139M103 9V135M177 10V140M12 115H228"/></g><path d="M28 45H105Q123 45 123 63V105H205" fill="none" stroke="#7C9AB0" stroke-width="3" stroke-dasharray="5 6"/><circle cx="28" cy="45" r="6" fill="#075593"/><circle cx="205" cy="105" r="6" fill="#075593"/><rect x="45" y="67" width="139" height="48" rx="7" fill="#075593"/><rect x="54" y="75" width="22" height="18" rx="2" fill="#DDEAF3"/><rect x="82" y="75" width="22" height="18" rx="2" fill="#DDEAF3"/><rect x="110" y="75" width="22" height="18" rx="2" fill="#DDEAF3"/><rect x="143" y="75" width="30" height="33" rx="2" fill="#DDEAF3"/><path d="M158 75V108" stroke="#7C9AB0" stroke-width="2"/><path d="M52 104H131" stroke="#A9C4D8" stroke-width="2"/><rect x="53" y="59" width="73" height="4" rx="2" fill="#9CA8B2"/><g fill="#424D57" stroke="#F4F4F1" stroke-width="3"><circle cx="73" cy="115" r="10"/><circle cx="154" cy="115" r="10"/></g><g fill="#D3D9DD"><circle cx="73" cy="115" r="3"/><circle cx="154" cy="115" r="3"/></g></svg></div>
+    <a href="/projects/meta-game-onboarding-optimizer-de.html" class="proj-row">
+      <div><div class="proj-id">P-010</div></div>
+      <div class="proj-thumb"><img src="/images/projects/meta-game-onboarding-optimizer-ab-v2.webp" alt="Hearths of the Glen mit geöffnetem Feature-Forge-Menü für einen A/B-Playtest." width="1556" height="875" loading="lazy"></div>
       <div>
-        <h3 class="proj-h3">KVG: ÖPNV-Routenplanung in Lüneburg</h3>
-        <p class="proj-blurb">ML zur Modellierung und Vorhersage lokaler Buslinien für KVG, unter Kombination von Geodaten des öffentlichen Nahverkehrs mit prädiktiver Modellierung.</p>
-        <div class="proj-methods"><span class="method-tag">ML</span><span class="method-tag">Geospatial</span><span class="method-tag">Forecasting</span></div>
+        <div class="proj-status">Meta Global AI Developer Hackathon · Verknüpft mit §04-Beitrag</div>
+        <h3 class="proj-h3">Meta Game Onboarding Optimizer: Agenten, die Onboarding playtesten</h3>
+        <p class="proj-blurb">Aufgabe: Geschlossenen Kreislauf für Onboarding-Playtests und A/B-Optimierung in einem Free-to-Play-Browserspiel (Hearths of the Glen) bauen. Mein Beitrag: Multi-Agenten-Loop (Muse-Spark-Playtester, SAM-3.1-UI-Analyst, Designer-Patch-Generator, menschliche Freigabe, gepaarter A/B-Rerun) und Test-Suite entwickelt. Ergebnis: 6 von 7 vordefinierten Live-Szenarien (je 3 Durchläufe) bestanden; deterministische Prüfungen erkannten im 7. Fall einen Patch-Formatfehler trotz richtiger Diagnose. Grenze: Agenten-Playtests sind Smoke-Tests, keine echten Spieler; Live-Evaluation umfasste 7 Szenarien.</p>
+        <div class="proj-methods"><span class="method-tag">Muse</span><span class="method-tag">SAM 3.1</span><span class="method-tag">Multi-Agent</span><span class="method-tag">Playtesting</span></div>
       </div>
-      <div class="proj-yr-col"><div class="proj-yr">2026</div><div class="proj-role">Teamprojekt</div><div class="proj-link">Projekt ansehen →</div></div>
-    </a>
-
-    <a href="/projects/artist-influence-networks-de.html" class="proj-row">
-      <div><div class="proj-id">P-003</div><div class="proj-status">Studienarbeit</div></div>
-      <div class="proj-thumb proj-thumb-svg"><svg viewBox="0 0 240 150" style="width:100%;height:100%;display:block;" role="img" aria-label="Analyse künstlerischer Einflüsse: verknüpfte Musikgemeinschaften und ein zentraler Künstler."><rect width="240" height="150" fill="#F4F4F1"/><g fill="none" stroke="#A8B6C1" stroke-width="2"><path d="M33 43L79 26L108 73L56 96L33 43M79 26L56 96M56 96L80 127L108 73M108 73L162 37L202 57L179 100L108 73M162 37L179 100M179 100L209 124M108 73L142 126L179 100"/></g><g fill="#DCE6ED" stroke="#7C9AB0" stroke-width="2"><circle cx="33" cy="43" r="8"/><circle cx="79" cy="26" r="9"/><circle cx="56" cy="96" r="10"/><circle cx="80" cy="127" r="7"/><circle cx="162" cy="37" r="10"/><circle cx="202" cy="57" r="7"/><circle cx="179" cy="100" r="11"/><circle cx="209" cy="124" r="7"/><circle cx="142" cy="126" r="8"/></g><circle cx="108" cy="73" r="21" fill="#075593"/><path d="M110 82V60L120 58V78" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linejoin="round"/><ellipse cx="105" cy="83" rx="5" ry="3.5" fill="#FFFFFF"/><ellipse cx="115" cy="79" rx="5" ry="3.5" fill="#FFFFFF"/></svg></div>
-      <div>
-        <h3 class="proj-h3">Neo4j Graph Analysis of Artist Influence Networks</h3>
-        <p class="proj-blurb">Graph-Datenbanklösung mit Neo4j und Cypher zur Analyse des künstlerischen Einflusses und zur Clusterung musikalischer Genealogien.</p>
-        <div class="proj-methods"><span class="method-tag">Neo4j</span><span class="method-tag">Cypher</span><span class="method-tag">Graph</span></div>
-      </div>
-      <div class="proj-yr-col"><div class="proj-yr">2025</div><div class="proj-role">Teamprojekt</div><div class="proj-link">Projekt ansehen →</div></div>
+      <div class="proj-yr-col"><div class="proj-yr">2026</div><div class="proj-role">Hackathon-Beitrag</div><div class="proj-link">Projekt ansehen →</div></div>
     </a>
 
     <a href="/projects/bayesian-pareto-nbd-de.html" class="proj-row">
       <div><div class="proj-id">P-002</div><div class="proj-status">Replikation</div></div>
       <div class="proj-thumb proj-thumb-svg"><svg viewBox="0 0 240 150" style="width:100%;height:100%;display:block;" role="img" aria-label="Bayesianische Kundenmodellierung: Posteriorverteilung und alternative Parameterschätzungen."><rect width="240" height="150" fill="#F4F4F1"/><g stroke="#D7D9D7" stroke-width="1"><path d="M22 45H218M22 76H218M22 106H218"/></g><path d="M22 24V128H220" stroke="#858B91" stroke-width="1.5" fill="none"/><path d="M30 128C65 128 75 113 89 79C100 47 112 31 127 31C148 31 158 80 170 104C182 124 201 128 218 128Z" fill="#D9E5EE"/><path d="M30 128C58 128 70 100 81 80C98 48 107 50 121 61C141 77 146 117 179 127" stroke="#A8B6C1" stroke-width="2" fill="none"/><path d="M55 128C95 128 106 102 116 72C124 43 136 30 148 47C162 66 165 116 209 128" stroke="#A8B6C1" stroke-width="2" fill="none"/><path d="M30 128C65 128 75 113 89 79C100 47 112 31 127 31C148 31 158 80 170 104C182 124 201 128 218 128" stroke="#075593" stroke-width="4" stroke-linecap="round" fill="none"/><g stroke="#075593" stroke-width="2"><path d="M58 132V138M85 132V138M104 132V138M126 132V138M145 132V138M172 132V138"/></g></svg></div>
       <div>
+        <div class="proj-status">Replikation · Grundlage für P-008</div>
         <h3 class="proj-h3">Hierarchical Bayesian Pareto/NBD: Replication of Abe (2009)</h3>
-        <p class="proj-blurb">Implementierung und Validierung des hierarchischen Bayesianischen Pareto/NBD-Modells aus Abe (2009) am kanonischen CDNOW-Datensatz.</p>
+        <p class="proj-blurb">Aufgabe: Replikation und Validierung des hierarchischen bayesschen Pareto/NBD-Modells nach Abe (2009) per MCMC auf CDNOW als Kundenprognose-Basis für P-008. Mein Beitrag: Implementierung und Validierung der hierarchischen MCMC-Modelle (HB M1 und HB M2) im Hochschulteam. Ergebnis: Standard-Pareto/NBD erreichte 6,54 % wöchentlichen Validierungs-MAPE (vs. 11,17 % für HB M1 und 10,16 % für HB M2); die Umsatz-Kovariate verbesserte HB M2 gegenüber HB M1. Grenze: Replikation auf einem öffentlichen Benchmark-Datensatz (2.357 Kunden), keine Produktiv-Kundenbasis.</p>
         <div class="proj-methods"><span class="method-tag">PyMC</span><span class="method-tag">MCMC</span><span class="method-tag">Bayesian</span></div>
       </div>
-      <div class="proj-yr-col"><div class="proj-yr">2025</div><div class="proj-role">Teamprojekt</div><div class="proj-link">Projekt ansehen →</div></div>
-    </a>
-
-    <a href="/projects/construction-defect-detection-de.html" class="proj-row">
-      <div><div class="proj-id">P-001</div><div class="proj-status">Hackathon</div></div>
-      <div class="proj-thumb">
-        <picture>
-          <source srcset="/images/thumbs/02.webp" type="image/webp">
-          <img src="/images/thumbs/02.jpeg"
-               alt="Projektvorschau zur Produkterkennungs-Challenge beim ChefTreff AI Hackathon."
-               width="800" height="417"
-               loading="lazy" decoding="async"
-               style="object-position: top;">
-        </picture>
-      </div>
-      <div>
-        <h3 class="proj-h3">ChefTreff AI Hackathon: Product Detection</h3>
-        <p class="proj-blurb">In 24 Stunden entwickelt: eine Computer-Vision-Pipeline zur Erkennung beschädigter oder defekter Objekte in Produktbildern.</p>
-        <div class="proj-methods"><span class="method-tag">PyTorch</span><span class="method-tag">CNN</span><span class="method-tag">CV</span></div>
-      </div>
-      <div class="proj-yr-col"><div class="proj-yr">2025</div><div class="proj-role">Hackathon</div><div class="proj-link">Projekt ansehen →</div></div>
+      <div class="proj-yr-col"><div class="proj-yr">2025</div><div class="proj-role">Replikation</div><div class="proj-link">Projekt ansehen →</div></div>
     </a>
   </div>
 
   <div class="proj-footer fi">
     <span class="proj-note">* Vorschaubilder entsättigt für einheitliches Erscheinungsbild</span>
     <div style="display:flex;gap:12px;flex-wrap:wrap;">
-      <a href="/projects/de" class="btn-repos">Alle Projekte in der Übersicht →</a>
+      <a href="/projects/de.html" class="btn-repos">Vollständiges Projektarchiv (11 Projekte) →</a>
       <a href="https://github.com/TimurSalakhetdinov?tab=repositories" class="btn-repos" target="_blank" rel="noopener">Alle Repositories auf GitHub →</a>
     </div>
   </div>
@@ -1545,7 +1491,7 @@
   <div class="sec-head">
     <div class="sec-head-l">
       <span class="sec-num">§ 04</span>
-      <span class="sec-title">Writing</span>
+      <span class="sec-title">Beiträge</span>
     </div>
   </div>
   <div class="writing-grid" data-count="1">
@@ -1554,10 +1500,10 @@
         <img src="/images/writing/hearths-of-the-glen-gameplay.webp" alt="Gameplay screenshot of Hearths of the Glen showing the Celtic village, Elder Kaelen&#x27;s onboarding prompt, and the building bar" loading="lazy">
       </div>
       <div class="writing-card-body">
-        <time datetime="2026-11-12">12. November 2026</time>
+        <time datetime="2026-11-12">12. November 2026 · Englisch · Projekt P-010</time>
         <h3>Meta Game Onboarding Optimizer: closed-loop onboarding playtests with Meta Muse</h3>
-        <p>A Meta Global AI Developer Hackathon project that uses agents to play a browser game, identify onboarding friction, propose a change and test it after human approval.</p>
-        <div class="writing-card-tags"><span class="method-tag">AI Agents</span><span class="method-tag">Evals</span></div>
+        <p>Technischer Beitrag und Auswertung zu Projekt P-010 (auf Englisch): wie Muse-Playtester-Agenten, SAM-3.1-UI-Analysen und eine menschliche Freigabe gepaarte A/B-Onboarding-Tests für Hearths of the Glen durchführen.</p>
+        <div class="writing-card-tags"><span class="method-tag">Englisch</span><span class="method-tag">P-010</span><span class="method-tag">AI Agents</span><span class="method-tag">Evals</span></div>
       </div>
     </a>
   </div>
@@ -1579,18 +1525,8 @@
 
   <div class="contact-body fi">
     <div>
-      <h2 class="contact-h2">Verfügbar in Deutschland ab Mai 2027, bevorzugt in München, Berlin, Frankfurt am Main oder Hamburg.</h2>
-      <p class="contact-p">Data &amp; BI Analyst mit Fokus auf Power BI, Microsoft Fabric, SQL, Prognosen in Python und praxisnahe KI-Tools für Analytics-Teams. Offen für Vollzeitstellen in Data, BI und Product Analytics, Applied Data Science oder AI Engineering.</p>
-      <h3 class="contact-h3">Meine Arbeit passt gut zu fünf Arten von Teams:</h3>
-      <ul class="contact-fit-list">
-        <li>BI-, Product- und Commercial-Analytics-Teams in internationalen Unternehmen, E-Commerce und SaaS in München, Berlin, Frankfurt am Main und Hamburg, in denen Power-BI-Semantikmodelle, Microsoft Fabric, SQL und A/B-Tests Produkt- und Geschäftsentscheidungen steuern.</li>
-        <li>Finanz-, Bank- und FinTech-Analytics, insbesondere in Frankfurt am Main und München. CFA Level I, Versicherungs-Reporting bei Absolute Insurance sowie SQL- und Power-BI-Modellierung lassen sich direkt auf Commercial-, Risiko- und Management-Reporting übertragen.</li>
-        <li>Versicherungs- und Rückversicherungs-Analytics. Underwriting-Segmentierung und die Migration von Excel zu Power BI bei Absolute Insurance sowie aktuelle bayesianische Prognoseverfahren passen zum Münchner Versicherungs-Cluster und vergleichbaren Teams in Deutschland.</li>
-        <li>Consumer Products und digitale Plattformen. Prognose-Pipelines, A/B-Tests in StarRocks und Power-BI-Dashboards aus meiner Arbeit bei InnoGames lassen sich direkt auf Abo-, Marktplatz- und Consumer-Product-Teams übertragen.</li>
-        <li>Applied-AI-, Data-Science- und Scale-up-Teams, die produktives ML, Forecasting und Agenten-Tools entwickeln. Ich habe ein Claude-Code-Plugin und einen MCP-Server für den täglichen Einsatz in einem Analytics-Team gebaut und forsche in meiner Masterarbeit an textgestützten Zeitreihenprognosen.</li>
-      </ul>
-      <p class="contact-p">Ich arbeite auf Englisch (C1, IELTS 8,0) und Deutsch (B2, C1-Kurs laufend). Meine Analytics-Erfahrung umfasst internationale Teams in Gaming, Versicherung und Telekommunikation.</p>
-
+      <h2 class="contact-h2">Verfügbar für Vollzeitstellen in Deutschland ab Mai 2027.</h2>
+      <p class="contact-p">Offen für Rollen in Data, BI und Product Analytics, Applied Data Science sowie AI Engineering in München, Berlin, Frankfurt am Main, Hamburg oder remote in Deutschland. Englisch C1 (IELTS 8,0), Deutsch B2 (C1-Kurs laufend).</p>
 
       <div class="contact-links">
         <div class="cl-row">
@@ -1602,16 +1538,16 @@
           <a href="https://www.linkedin.com/in/timursalakhetdinov" class="cl-v" target="_blank" rel="noopener">linkedin.com/in/timursalakhetdinov</a>
         </div>
         <div class="cl-row">
+          <span class="cl-k">Lebenslauf</span>
+          <a href="/cv-de.pdf" class="cl-v" target="_blank" rel="noopener" type="application/pdf">Lebenslauf herunterladen (PDF)</a>
+        </div>
+        <div class="cl-row">
           <span class="cl-k">GitHub</span>
           <a href="https://github.com/TimurSalakhetdinov" class="cl-v" target="_blank" rel="noopener">github.com/TimurSalakhetdinov</a>
         </div>
         <div class="cl-row">
           <span class="cl-k">X</span>
           <a href="https://x.com/TimTugend" class="cl-v" target="_blank" rel="noopener">@TimTugend</a>
-        </div>
-        <div class="cl-row">
-          <span class="cl-k">Lebenslauf</span>
-          <a href="/cv-de.pdf" class="cl-v" target="_blank" rel="noopener" type="application/pdf">Lebenslauf herunterladen (PDF)</a>
         </div>
       </div>
     </div>
@@ -1621,7 +1557,7 @@
   <footer class="footer">
     <span>© timur salakhetdinov · 2026</span>
     <span>erstellt mit HTML / CSS / Vanilla JS · Besucherstatistik mit GoatCounter (cookiefrei, ohne personenbezogene Daten)</span>
-    <span>v2.1 · zuletzt bearbeitet am 14. Dezember 2026</span>
+    <span>v2.1 · zuletzt bearbeitet am 17. Dezember 2026</span>
     <span><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></span>
   </footer>
 </section>
