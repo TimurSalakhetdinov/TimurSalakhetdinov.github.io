@@ -689,7 +689,7 @@
     .work { padding: 70px 64px; border-bottom: 1px solid var(--rule); }
     .proj-table { border: 1px solid var(--rule); background: var(--bg); }
     .proj-thead {
-      display: grid; grid-template-columns: 72px 144px minmax(0, 1fr) 112px;
+      display: grid; grid-template-columns: 144px minmax(0, 1fr) 112px;
       gap: 24px; background: var(--paper); padding: 12px 24px;
       border-bottom: 1px solid var(--rule);
       font-family: var(--mono); font-size: 10px;
@@ -697,7 +697,7 @@
     }
     .proj-thead span:last-child { text-align: right; }
     .proj-row {
-      display: grid; grid-template-columns: 72px 144px minmax(0, 1fr) 112px;
+      display: grid; grid-template-columns: 144px minmax(0, 1fr) 112px;
       gap: 24px; padding: 24px; align-items: start;
       border-bottom: 1px solid var(--rule);
       color: inherit; text-decoration: none;
@@ -705,7 +705,6 @@
     }
     .proj-row:last-child { border-bottom: none; }
     .proj-row:hover { background: var(--paper); }
-    .proj-id { font-family: var(--mono); font-size: 13px; color: var(--accent); font-weight: 500; }
     .proj-status { font-family: var(--mono); font-size: 10px; color: var(--ink-muted); margin-top: 4px; letter-spacing: .05em; }
     .proj-thumb { width: 100%; aspect-ratio: 8 / 5; background: var(--paper); border: 1px solid var(--rule); overflow: hidden; }
     .proj-row > * { min-width: 0; }
@@ -819,9 +818,8 @@
       .proj-thead { display: none; }
       .proj-row { grid-template-columns: 144px minmax(0, 1fr); gap: 16px 24px; }
       .proj-row > :nth-child(1) { grid-column: 1; grid-row: 1; }
-      .proj-row > :nth-child(2) { grid-column: 1; grid-row: 2; }
-      .proj-row > :nth-child(3) { grid-column: 2; grid-row: 1 / span 2; }
-      .proj-row > :nth-child(4) { grid-column: 2; text-align: left; }
+      .proj-row > :nth-child(2) { grid-column: 2; grid-row: 1; }
+      .proj-row > :nth-child(3) { grid-column: 2; text-align: left; }
     }
 
     /* ── Responsive Nav ── */
@@ -1248,36 +1246,36 @@
     <div class="skill-group">
       <div class="skill-group-head">Sprachen</div>
       <div class="skill-row"><span class="skill-n">SQL (MS SQL Server, Hive, StarRocks)</span><span class="skill-ev">InnoGames, Absolute Insurance</span></div>
-      <div class="skill-row"><span class="skill-n">Python (NumPy, Pandas, Scikit-Learn)</span><span class="skill-ev">InnoGames, P-008, P-009, P-011</span></div>
+      <div class="skill-row"><span class="skill-n">Python (NumPy, Pandas, Scikit-Learn)</span><span class="skill-ev">InnoGames, Masterarbeit, Prognose-Benchmarks</span></div>
     </div>
 
     <div class="skill-group">
       <div class="skill-group-head">BI &amp; Plattformen</div>
-      <div class="skill-row"><span class="skill-n">Power BI (DAX, Semantic Models)</span><span class="skill-ev">InnoGames, Absolute Insurance, P-007</span></div>
-      <div class="skill-row"><span class="skill-n">Microsoft Fabric</span><span class="skill-ev">InnoGames, P-007</span></div>
-      <div class="skill-row"><span class="skill-n">Streamlit</span><span class="skill-ev">InnoGames, P-008</span></div>
-      <div class="skill-row"><span class="skill-n">Apache Superset, Docker, Git</span><span class="skill-ev">Analytics-Workflows, P-007–P-011</span></div>
+      <div class="skill-row"><span class="skill-n">Power BI (DAX, Semantic Models)</span><span class="skill-ev">InnoGames, Absolute Insurance, BI-Toolkit</span></div>
+      <div class="skill-row"><span class="skill-n">Microsoft Fabric</span><span class="skill-ev">InnoGames, Power-BI-Toolkit</span></div>
+      <div class="skill-row"><span class="skill-n">Streamlit</span><span class="skill-ev">InnoGames, TabPFN vs. Pareto/NBD</span></div>
+      <div class="skill-row"><span class="skill-n">Apache Superset, Docker, Git</span><span class="skill-ev">Analytics-Workflows, Kernprojekte</span></div>
     </div>
 
     <div class="skill-group">
       <div class="skill-group-head">Methoden</div>
-      <div class="skill-row"><span class="skill-n">Zeitreihen-Forecasting</span><span class="skill-ev">InnoGames, P-009, P-011</span></div>
-      <div class="skill-row"><span class="skill-n">A/B-Tests &amp; Product Analytics</span><span class="skill-ev">InnoGames, P-010</span></div>
-      <div class="skill-row"><span class="skill-n">Kohorten-, Churn- &amp; Kundensegmentierung</span><span class="skill-ev">Absolute Insurance, P-002, P-008</span></div>
+      <div class="skill-row"><span class="skill-n">Zeitreihen-Forecasting</span><span class="skill-ev">InnoGames, Masterarbeit, Kraftstoffpreis-Studie</span></div>
+      <div class="skill-row"><span class="skill-n">A/B-Tests &amp; Product Analytics</span><span class="skill-ev">InnoGames, Meta-Onboarding-Hackathon</span></div>
+      <div class="skill-row"><span class="skill-n">Kohorten-, Churn- &amp; Kundensegmentierung</span><span class="skill-ev">Absolute Insurance, Pareto/NBD &amp; TabPFN</span></div>
       <div class="skill-row"><span class="skill-n">Finanz- &amp; Risikoanalyse</span><span class="skill-ev">Absolute Insurance, CFA Level I</span></div>
     </div>
 
     <div class="skill-group">
       <div class="skill-group-head">ML &amp; Forecasting</div>
       <div class="skill-row"><span class="skill-n">SARIMAX</span><span class="skill-ev">InnoGames (9 Titel)</span></div>
-      <div class="skill-row"><span class="skill-n">TabPFN, Chronos, TimesFM</span><span class="skill-ev">P-008, P-009, P-011</span></div>
-      <div class="skill-row"><span class="skill-n">LightGBM, PyMC, PyTorch</span><span class="skill-ev">P-002, P-008, P-001</span></div>
+      <div class="skill-row"><span class="skill-n">TabPFN, Chronos, TimesFM</span><span class="skill-ev">Masterarbeit, Prior-Labs-Hackathons</span></div>
+      <div class="skill-row"><span class="skill-n">LightGBM, PyMC, PyTorch</span><span class="skill-ev">Pareto/NBD, TabPFN-Benchmark, YOLOv8</span></div>
     </div>
 
     <div class="skill-group">
       <div class="skill-group-head">LLM &amp; Agenten</div>
-      <div class="skill-row"><span class="skill-n">Claude Code (Agents, Skills, Plugins), MCP</span><span class="skill-ev">InnoGames, P-007</span></div>
-      <div class="skill-row"><span class="skill-n">RAG, Tool Calling, LangGraph</span><span class="skill-ev">P-011, P-010, P-006</span></div>
+      <div class="skill-row"><span class="skill-n">Claude Code (Agents, Skills, Plugins), MCP</span><span class="skill-ev">InnoGames, Power-BI-Toolkit</span></div>
+      <div class="skill-row"><span class="skill-n">RAG, Tool Calling, LangGraph</span><span class="skill-ev">Masterarbeit, Meta- &amp; Founder-Hackathons</span></div>
     </div>
   </div>
 
@@ -1303,14 +1301,14 @@
 
   <div class="work-intro fi">
     <p class="work-intro-eyebrow">Wofür ich arbeite</p>
-    <p class="work-intro-p">Kernprojekte aus BI-Tooling, Zeitreihen- und Kundenprognosen sowie angewandter KI. Frühere Studienarbeiten und Hackathon-Beiträge (P-001 sowie P-003 bis P-006) sind weiterhin im vollständigen Projektarchiv verfügbar.</p>
+    <p class="work-intro-p">Kernprojekte aus BI-Tooling, Zeitreihen- und Kundenprognosen sowie angewandter KI. Frühere Studienarbeiten und Hackathon-Beiträge sind weiterhin im vollständigen Projektarchiv verfügbar.</p>
   </div>
 
   <div class="featured featured-in-work fi">
   <div class="feat-head">
     <div class="feat-head-l">
       <span class="feat-sec-label">§ Abschlussarbeit · Hauptprojekt</span>
-      <span class="feat-meta">P-011 · Masterarbeit · InnoGames · Abgabe Feb.–März 2027</span>
+      <span class="feat-meta">Masterarbeit · InnoGames · Abgabe Feb.–März 2027</span>
     </div>
     <span class="feat-badge">Industriepartner · InnoGames</span>
   </div>
@@ -1411,11 +1409,10 @@
 
   <div class="proj-table fi">
     <div class="proj-thead">
-      <span>ID</span><span>Vorschau</span><span>Titel &amp; Zusammenfassung</span><span>Jahr / Rolle</span>
+      <span>Vorschau</span><span>Titel &amp; Zusammenfassung</span><span>Jahr / Rolle</span>
     </div>
 
     <div class="proj-row">
-      <div><div class="proj-id">P-007</div><div class="proj-status">Im täglichen Einsatz</div></div>
       <div class="proj-thumb proj-thumb-svg">
         <svg viewBox="0 0 240 150" style="width:100%;height:100%;display:block;" role="img" aria-label="Power-BI-Toolkit: Berichts-Dashboard mit abgeschlossener Validierungsprüfung."><rect width="240" height="150" fill="#F4F4F1"/><rect x="18" y="19" width="194" height="112" rx="5" fill="#FFFFFF" stroke="#9CA3A8" stroke-width="1.5"/><path d="M18 39H212" stroke="#D2D6D8" stroke-width="1.5"/><g fill="#A8AEB3"><circle cx="28" cy="29" r="2.5"/><circle cx="37" cy="29" r="2.5"/><circle cx="46" cy="29" r="2.5"/></g><rect x="19" y="40" width="31" height="90" fill="#E8EBE9"/><g stroke="#9CA3A8" stroke-width="3" stroke-linecap="round"><path d="M28 54H40M28 66H40M28 78H35"/></g><rect x="62" y="51" width="62" height="20" rx="2" fill="#E4EBF1"/><rect x="133" y="51" width="62" height="20" rx="2" fill="#E4EBF1"/><path d="M63 117H194" stroke="#D2D6D8" stroke-width="1.5"/><rect x="68" y="97" width="17" height="20" rx="1" fill="#A9C0D1"/><rect x="93" y="85" width="17" height="32" rx="1" fill="#7FA4C0"/><rect x="118" y="78" width="17" height="39" rx="1" fill="#075593"/><path d="M146 100L158 87L171 92L190 78" stroke="#075593" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="208" cy="119" r="22" fill="#075593" stroke="#F4F4F1" stroke-width="4"/><path d="M198 119L205 126L218 112" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
       </div>
@@ -1429,22 +1426,20 @@
     </div>
 
     <a href="/projects/tabpfn-vs-pareto-nbd-de.html" class="proj-row">
-      <div><div class="proj-id">P-008</div><div class="proj-status">Prior Labs</div></div>
       <div class="proj-thumb proj-thumb-svg"><svg viewBox="0 0 240 150" style="width:100%;height:100%;display:block;" role="img" aria-label="Lernkurve: Der TabPFN-Fehler sinkt mit mehr gelabelten Kunden, bis er die bayessche Pareto/NBD-Referenzlinie erreicht."><rect width="240" height="150" fill="#F4F4F1"/><g stroke="#D7D9D7" stroke-width="1"><path d="M22 44H220M22 72H220M22 100H220"/></g><path d="M22 24V128H220" stroke="#858B91" stroke-width="1.5" fill="none"/><path d="M22 92H220" stroke="#555E67" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M30 34C60 62 84 74 116 82C150 90 182 92 214 93" stroke="#A8B6C1" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M30 52C58 70 84 78 116 84C150 89 182 91 214 92" stroke="#075593" stroke-width="4" stroke-linecap="round" fill="none"/><g fill="#075593" stroke="#F4F4F1" stroke-width="2"><circle cx="30" cy="52" r="5"/><circle cx="72" cy="75" r="5"/><circle cx="116" cy="84" r="5"/><circle cx="214" cy="92" r="5"/></g></svg></div>
       <div>
-        <div class="proj-status">Prior Labs Hackathon · Erweitert P-002</div>
+        <div class="proj-status">Prior Labs Hackathon · Erweitert Abe-(2009)-Replikation</div>
         <h3 class="proj-h3">TabPFN-3.5 vs. bayessches Pareto/NBD</h3>
-        <p class="proj-blurb">Aufgabe: Prüfen, wann TabPFN-3.5 bayessche Pareto/NBD-Modelle bei der 90-Tage-Rückkehrprognose auf Online Retail II und CDNOW schlägt (baut auf P-002 auf). Mein Beitrag: Benchmark-Protokoll, erweiterte Features, Lernkurven (50–2.000 Kunden), Bootstrap-Intervalle und Streamlit-Workbench entwickelt. Ergebnis: Bei 3 gemeinsamen Inputs gewinnt Pareto/NBD beim Brier-Score (0,169 vs. 0,177); mit erweiterten Features rankt TabPFN-3.5 inaktive Kunden am besten (PR-AUC 0,858) und führt bei jeder Stichprobengröße. Grenze: Nicht-vertragliche Retail-Daten (Inaktivität ist kein bestätigter Churn); geringere Kalibrierung bei Basisraten-Verschiebung.</p>
+        <p class="proj-blurb">Aufgabe: Prüfen, wann TabPFN-3.5 bayessche Pareto/NBD-Modelle bei der 90-Tage-Rückkehrprognose auf Online Retail II und CDNOW schlägt (baut auf der Abe-(2009)-Replikation auf). Mein Beitrag: Benchmark-Protokoll, erweiterte Features, Lernkurven (50–2.000 Kunden), Bootstrap-Intervalle und Streamlit-Workbench entwickelt. Ergebnis: Bei 3 gemeinsamen Inputs gewinnt Pareto/NBD beim Brier-Score (0,169 vs. 0,177); mit erweiterten Features rankt TabPFN-3.5 inaktive Kunden am besten (PR-AUC 0,858) und führt bei jeder Stichprobengröße. Grenze: Nicht-vertragliche Retail-Daten (Inaktivität ist kein bestätigter Churn); geringere Kalibrierung bei Basisraten-Verschiebung.</p>
         <div class="proj-methods"><span class="method-tag">TabPFN-3.5</span><span class="method-tag">Pareto/NBD</span><span class="method-tag">MCMC</span><span class="method-tag">LightGBM</span></div>
       </div>
       <div class="proj-yr-col"><div class="proj-yr">2026</div><div class="proj-role">Prior Labs Hackathon</div><div class="proj-link">Projekt ansehen →</div></div>
     </a>
 
     <a href="/projects/fuel-price-forecasting-de.html" class="proj-row">
-      <div><div class="proj-id">P-009</div><div class="proj-status">Prior Labs</div></div>
       <div class="proj-thumb proj-thumb-svg"><svg viewBox="0 0 240 150" style="width:100%;height:100%;display:block;" role="img" aria-label="Kraftstoffpreisprognose: wöchentliche Preislinie mit markierten Berichtsereignissen und Prognoseband."><rect width="240" height="150" fill="#F4F4F1"/><rect x="160" y="22" width="60" height="106" fill="#E4EBF1"/><g stroke="#D7D9D7" stroke-width="1"><path d="M22 44H220M22 72H220M22 100H220"/></g><path d="M22 24V128H220" stroke="#858B91" stroke-width="1.5" fill="none"/><g stroke="#A8B6C1" stroke-width="1.5" stroke-dasharray="3 3"><path d="M58 30V128M104 30V128M136 30V128"/></g><path d="M160 70L178 64L198 58L220 52V86L198 88L178 90L160 86Z" fill="#B7CDDF"/><path d="M22 96L40 90L58 72L76 80L94 84L104 62L122 70L136 88L150 80L160 78" stroke="#555E67" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M160 78L178 76L198 72L220 69" stroke="#075593" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g fill="#075593" stroke="#F4F4F1" stroke-width="2"><circle cx="58" cy="30" r="5"/><circle cx="104" cy="30" r="5"/><circle cx="136" cy="30" r="5"/></g></svg></div>
       <div>
-        <div class="proj-status">Prior Labs Hackathon · Verwandt mit P-011</div>
+        <div class="proj-status">Prior Labs Hackathon · Verwandt mit Masterarbeit</div>
         <h3 class="proj-h3">Kraftstoffpreisprognosen mit LLM-Ereignismerkmalen</h3>
         <p class="proj-blurb">Aufgabe: Prüfen, ob per LLM extrahierte Ereignismerkmale aus wöchentlichen EIA-Berichten 1–4-Wochen-Benzinpreisprognosen mit TabPFN-3.5 verbessern (29 Serien, 418 Holdout-Wochen). Mein Beitrag: Jev-Extraktionspipeline, Multi-Arm-Backtest und Placebo-Kontrolle mit vertauschten Inhalten entwickelt. Ergebnis: Ereignisspalten senkten MASE um 0,127 gegenüber reinem Timing (95-%-KI 0,050–0,209), doch das Placebo lag gleichauf (+0,013, KI −0,036 bis +0,057) – der Gewinn kam also von zusätzlichen Spalten, nicht vom Textinhalt. Grenze: Retrospektive Studie (2002–2024) mit möglichem Pretraining-Hindsight; EIA stellte den Bericht im Jan. 2024 ein.</p>
         <div class="proj-methods"><span class="method-tag">TabPFN-3.5</span><span class="method-tag">LLM-Extraktion</span><span class="method-tag">Zeitreihen</span><span class="method-tag">Placebo-Test</span></div>
@@ -1453,10 +1448,9 @@
     </a>
 
     <a href="/projects/meta-game-onboarding-optimizer-de.html" class="proj-row">
-      <div><div class="proj-id">P-010</div></div>
       <div class="proj-thumb"><img src="/images/projects/meta-game-onboarding-optimizer-ab-v2.webp" alt="Hearths of the Glen mit geöffnetem Feature-Forge-Menü für einen A/B-Playtest." width="1556" height="875" loading="lazy"></div>
       <div>
-        <div class="proj-status">Meta Global AI Developer Hackathon · Verknüpft mit §04-Beitrag</div>
+        <div class="proj-status">Meta Global AI Developer Hackathon</div>
         <h3 class="proj-h3">Meta Game Onboarding Optimizer: Agenten, die Onboarding playtesten</h3>
         <p class="proj-blurb">Aufgabe: Geschlossenen Kreislauf für Onboarding-Playtests und A/B-Optimierung in einem Free-to-Play-Browserspiel (Hearths of the Glen) bauen. Mein Beitrag: Multi-Agenten-Loop (Muse-Spark-Playtester, SAM-3.1-UI-Analyst, Designer-Patch-Generator, menschliche Freigabe, gepaarter A/B-Rerun) und Test-Suite entwickelt. Ergebnis: 6 von 7 vordefinierten Live-Szenarien (je 3 Durchläufe) bestanden; deterministische Prüfungen erkannten im 7. Fall einen Patch-Formatfehler trotz richtiger Diagnose. Grenze: Agenten-Playtests sind Smoke-Tests, keine echten Spieler; Live-Evaluation umfasste 7 Szenarien.</p>
         <div class="proj-methods"><span class="method-tag">Muse</span><span class="method-tag">SAM 3.1</span><span class="method-tag">Multi-Agent</span><span class="method-tag">Playtesting</span></div>
@@ -1465,12 +1459,11 @@
     </a>
 
     <a href="/projects/bayesian-pareto-nbd-de.html" class="proj-row">
-      <div><div class="proj-id">P-002</div><div class="proj-status">Replikation</div></div>
       <div class="proj-thumb proj-thumb-svg"><svg viewBox="0 0 240 150" style="width:100%;height:100%;display:block;" role="img" aria-label="Bayesianische Kundenmodellierung: Posteriorverteilung und alternative Parameterschätzungen."><rect width="240" height="150" fill="#F4F4F1"/><g stroke="#D7D9D7" stroke-width="1"><path d="M22 45H218M22 76H218M22 106H218"/></g><path d="M22 24V128H220" stroke="#858B91" stroke-width="1.5" fill="none"/><path d="M30 128C65 128 75 113 89 79C100 47 112 31 127 31C148 31 158 80 170 104C182 124 201 128 218 128Z" fill="#D9E5EE"/><path d="M30 128C58 128 70 100 81 80C98 48 107 50 121 61C141 77 146 117 179 127" stroke="#A8B6C1" stroke-width="2" fill="none"/><path d="M55 128C95 128 106 102 116 72C124 43 136 30 148 47C162 66 165 116 209 128" stroke="#A8B6C1" stroke-width="2" fill="none"/><path d="M30 128C65 128 75 113 89 79C100 47 112 31 127 31C148 31 158 80 170 104C182 124 201 128 218 128" stroke="#075593" stroke-width="4" stroke-linecap="round" fill="none"/><g stroke="#075593" stroke-width="2"><path d="M58 132V138M85 132V138M104 132V138M126 132V138M145 132V138M172 132V138"/></g></svg></div>
       <div>
-        <div class="proj-status">Replikation · Grundlage für P-008</div>
+        <div class="proj-status">Replikation · Grundlage für TabPFN vs. Pareto/NBD</div>
         <h3 class="proj-h3">Hierarchical Bayesian Pareto/NBD: Replication of Abe (2009)</h3>
-        <p class="proj-blurb">Aufgabe: Replikation und Validierung des hierarchischen bayesschen Pareto/NBD-Modells nach Abe (2009) per MCMC auf CDNOW als Kundenprognose-Basis für P-008. Mein Beitrag: Implementierung und Validierung der hierarchischen MCMC-Modelle (HB M1 und HB M2) im Hochschulteam. Ergebnis: Standard-Pareto/NBD erreichte 6,54 % wöchentlichen Validierungs-MAPE (vs. 11,17 % für HB M1 und 10,16 % für HB M2); die Umsatz-Kovariate verbesserte HB M2 gegenüber HB M1. Grenze: Replikation auf einem öffentlichen Benchmark-Datensatz (2.357 Kunden), keine Produktiv-Kundenbasis.</p>
+        <p class="proj-blurb">Aufgabe: Replikation und Validierung des hierarchischen bayesschen Pareto/NBD-Modells nach Abe (2009) per MCMC auf CDNOW als Kundenprognose-Basis für den TabPFN-3.5-Benchmark. Mein Beitrag: Implementierung und Validierung der hierarchischen MCMC-Modelle (HB M1 und HB M2) im Hochschulteam. Ergebnis: Standard-Pareto/NBD erreichte 6,54 % wöchentlichen Validierungs-MAPE (vs. 11,17 % für HB M1 und 10,16 % für HB M2); die Umsatz-Kovariate verbesserte HB M2 gegenüber HB M1. Grenze: Replikation auf einem öffentlichen Benchmark-Datensatz (2.357 Kunden), keine Produktiv-Kundenbasis.</p>
         <div class="proj-methods"><span class="method-tag">PyMC</span><span class="method-tag">MCMC</span><span class="method-tag">Bayesian</span></div>
       </div>
       <div class="proj-yr-col"><div class="proj-yr">2025</div><div class="proj-role">Replikation</div><div class="proj-link">Projekt ansehen →</div></div>
@@ -1500,10 +1493,10 @@
         <img src="/images/writing/hearths-of-the-glen-gameplay.webp" alt="Gameplay screenshot of Hearths of the Glen showing the Celtic village, Elder Kaelen&#x27;s onboarding prompt, and the building bar" loading="lazy">
       </div>
       <div class="writing-card-body">
-        <time datetime="2026-11-12">12. November 2026 · Englisch · Projekt P-010</time>
+        <time datetime="2026-11-12">12. November 2026 · Englisch</time>
         <h3>Meta Game Onboarding Optimizer: closed-loop onboarding playtests with Meta Muse</h3>
-        <p>Technischer Beitrag und Auswertung zu Projekt P-010 (auf Englisch): wie Muse-Playtester-Agenten, SAM-3.1-UI-Analysen und eine menschliche Freigabe gepaarte A/B-Onboarding-Tests für Hearths of the Glen durchführen.</p>
-        <div class="writing-card-tags"><span class="method-tag">Englisch</span><span class="method-tag">P-010</span><span class="method-tag">AI Agents</span><span class="method-tag">Evals</span></div>
+        <p>Technischer Beitrag und Auswertung zu Meta Game Onboarding Optimizer (auf Englisch): wie Muse-Playtester-Agenten, SAM-3.1-UI-Analysen und eine menschliche Freigabe gepaarte A/B-Onboarding-Tests für Hearths of the Glen durchführen.</p>
+        <div class="writing-card-tags"><span class="method-tag">Englisch</span><span class="method-tag">AI Agents</span><span class="method-tag">Evals</span></div>
       </div>
     </a>
   </div>
