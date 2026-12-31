@@ -1312,7 +1312,7 @@
   <div class="feat-head">
     <div class="feat-head-l">
       <span class="feat-sec-label">§ Thesis · Lead Project</span>
-      <span class="feat-meta">M.Sc. Thesis · InnoGames · submission Feb–Mar 2027</span>
+      <span class="feat-meta">M.Sc. Thesis · InnoGames · submission Feb 2027</span>
     </div>
     <span class="feat-badge">Industry partner · InnoGames</span>
   </div>
@@ -1321,17 +1321,17 @@
     <div>
       <h3 class="feat-h2">Forecasting Free-to-Play Game Revenue with Foundation Models and Agent-Compiled Text Covariates</h3>
       <p class="feat-p">
-        My M.Sc. thesis tests whether structured covariates extracted from internal company wiki documents improve 90-day revenue forecasts from frozen time-series foundation models (TabPFN-TS with TabPFN-3.5 and Chronos-3). The frozen backtest across three browser strategy games is complete, with full H1/H2/RQ3 results documented on the project page.</p>
+        My M.Sc. thesis tests whether structured covariates extracted from internal company wiki documents improve 90-day revenue forecasts from frozen time-series foundation models (TabPFN-TS with TabPFN-3.5 and Chronos-3). The backtest across three browser strategy games is complete, with full H1/H2/RQ3 results documented on the project page.</p>
 
       <div class="methods-lbl">Overview</div>
       <div class="methods-grid">
-        <div class="mc k">Task</div>                 <div class="mc v">Evaluate whether local RAG text covariates improve 90-day daily game revenue forecasts (DAU × ARPDAU) over calendar baselines, LightGBM, and a three-month analyst plan.</div>
-        <div class="mc k">My role</div>              <div class="mc v">Designed the frozen study protocol, built the local nine-step RAG extraction chain, and ran the foundation-model and control benchmarks on InnoGames data.</div>
-        <div class="mc k">Result (frozen test)</div> <div class="mc v">H1 holds on 1 of 6 tests: TabPFN-TS beat the 3M plan by 2.74 points (28% lower relative error, p = 0.001) and LightGBM by 3.19 points (p &lt; 0.001) on one of three games. H2 passes 0 of 24 text tests against shuffled and name-only controls.</div>
-        <div class="mc k">Status &amp; limit</div>   <div class="mc v">Frozen test run complete (submission Feb–Mar 2027, expected graduation Apr 2027). Limits: three games from one company, 24 overlapping test origins per game, and scarce pre-run wiki details on two of three games (at most 16% of pairs).</div>
+        <div class="mc k">Task</div>                 <div class="mc v">Evaluate whether local RAG text covariates improve 90-day daily game revenue forecasts (DAU × ARPDAU) over calendar baselines, LightGBM, and a three-month plan.</div>
+        <div class="mc k">My role</div>              <div class="mc v">Designed the pre-frozen study protocol, built the local wiki-RAG extraction pipeline, and ran the foundation-model and control benchmarks on InnoGames data.</div>
+        <div class="mc k">Result (test run)</div>    <div class="mc v">H1 holds on 1 of 6 tests: TabPFN-TS beat the 3M plan by 2.74 points (~28% lower relative error, p = 0.001) and LightGBM by 3.19 points (p &lt; 0.001) on one of three games. H2 passes 0 of 24 text tests against shuffled and name-only controls.</div>
+        <div class="mc k">Status &amp; limit</div>   <div class="mc v">Evaluation complete (submission Feb 2027, expected graduation Apr 2027). Limits: three games from one company, 24 overlapping test origins per game, incomplete wiki coverage on two titles, and no confirmed dev-period superiority over LightGBM.</div>
       </div>
 
-      <div class="feat-foot">M.Sc. thesis · Leuphana University Lüneburg · supervisors Dr. Debayan Banerjee and Jonas Scharfenberger · Frozen evaluation complete</div>
+      <div class="feat-foot">M.Sc. thesis · Leuphana University Lüneburg · supervisors Dr. Debayan Banerjee and Jonas Scharfenberger · Evaluation complete</div>
 
       <a href="/projects/text-informed-forecasting.html" class="btn-repos feat-link">View full results &amp; methods →</a>
     </div>
@@ -1374,7 +1374,7 @@
         <!-- Lower branch: Stage 2 -->
         <rect x="14" y="88" width="452" height="44" fill="#F4F4F1" stroke="#15171A" stroke-width="1"/>
         <text x="240" y="106" font-family="IBM Plex Mono,monospace" font-size="8.5" font-weight="600" fill="#15171A" text-anchor="middle">WIKI SNAPSHOT (PREVIOUS-DAY CUTOFF)</text>
-        <text x="240" y="121" font-family="IBM Plex Mono,monospace" font-size="6.4" fill="#656A71" text-anchor="middle">2,159 loaded · 1,932 EN with text · JEV-9B sort (after-run kept)</text>
+        <text x="240" y="121" font-family="IBM Plex Mono,monospace" font-size="6.4" fill="#656A71" text-anchor="middle">~1,900 filtered EN pages · JEV-9B sort (12 families)</text>
 
         <path d="M240 132L240 150" stroke="#15171A" stroke-width="1" fill="none" marker-end="url(#arr)"/>
 
@@ -1382,7 +1382,7 @@
         <rect x="14" y="150" width="452" height="50" fill="#F4F4F1" stroke="#15171A" stroke-width="1"/>
         <text x="240" y="168" font-family="IBM Plex Mono,monospace" font-size="8.5" font-weight="600" fill="#15171A" text-anchor="middle">SIX RETRIEVAL VARIANTS</text>
         <text x="240" y="182" font-family="IBM Plex Mono,monospace" font-size="6.4" fill="#656A71" text-anchor="middle">BM25 | bge-m3 | RRF | rerank | context | creation date</text>
-        <text x="240" y="194" font-family="IBM Plex Mono,monospace" font-size="6.3" fill="#075593" text-anchor="middle">chosen per game: Recall@6 0.46–0.64 on second sample</text>
+        <text x="240" y="194" font-family="IBM Plex Mono,monospace" font-size="6.3" fill="#075593" text-anchor="middle">chosen per game: Recall@6 0.47–0.58 (held-out runs)</text>
 
         <path d="M240 200L240 218" stroke="#15171A" stroke-width="1" fill="none" marker-end="url(#arr)"/>
 
@@ -1390,7 +1390,7 @@
         <rect x="14" y="218" width="452" height="50" fill="#F4F4F1" stroke="#15171A" stroke-width="1"/>
         <text x="240" y="236" font-family="IBM Plex Mono,monospace" font-size="8.5" font-weight="600" fill="#15171A" text-anchor="middle">LOCAL READER &amp; POST-HOC JUDGE</text>
         <text x="240" y="250" font-family="IBM Plex Mono,monospace" font-size="6.4" fill="#656A71" text-anchor="middle">qwen3.8:27b reader · date-based edition check · ridge lift</text>
-        <text x="240" y="262" font-family="IBM Plex Mono,monospace" font-size="6.3" fill="#075593" text-anchor="middle">gemma4:31b judge post-hoc · 99% stated, 77% all three</text>
+        <text x="240" y="262" font-family="IBM Plex Mono,monospace" font-size="6.3" fill="#075593" text-anchor="middle">gemma4:31b judge post-hoc · 100% stated, 80% all three</text>
 
         <path d="M240 268L240 286" stroke="#15171A" stroke-width="1" fill="none" marker-end="url(#arr)"/>
 
