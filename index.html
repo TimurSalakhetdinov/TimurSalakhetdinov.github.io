@@ -1312,7 +1312,7 @@
   <div class="feat-head">
     <div class="feat-head-l">
       <span class="feat-sec-label">§ Thesis · Lead Project</span>
-      <span class="feat-meta">M.Sc. Thesis · InnoGames · submission Feb–Mar 2027</span>
+      <span class="feat-meta">M.Sc. Thesis · InnoGames · submission Feb 2027</span>
     </div>
     <span class="feat-badge">Industry partner · InnoGames</span>
   </div>
@@ -1321,27 +1321,27 @@
     <div>
       <h3 class="feat-h2">Forecasting Free-to-Play Game Revenue with Foundation Models and Agent-Compiled Text Covariates</h3>
       <p class="feat-p">
-        My M.Sc. thesis examines whether structured covariates extracted from internal company wiki documents improve 90-day revenue forecasts from time-series foundation models (TabPFN-TS and Chronos-3). Full retrieval, H1/H2 experimental design, and statistical test details are documented on the project page.</p>
+        My M.Sc. thesis tests whether structured covariates extracted from internal company wiki documents improve 90-day revenue forecasts from frozen time-series foundation models (TabPFN-TS with TabPFN-3.5 and Chronos-3). The backtest across three browser strategy games is complete, with full H1/H2/RQ3 results documented on the project page.</p>
 
       <div class="methods-lbl">Overview</div>
       <div class="methods-grid">
-        <div class="mc k">Task</div>               <div class="mc v">Evaluate whether local RAG text covariates improve 90-day daily game revenue forecasts (DAU × ARPDAU) over calendar baselines and analyst plans.</div>
-        <div class="mc k">My role</div>            <div class="mc v">Designed the study protocol, built the local RAG extraction pipeline, and ran the foundation-model forecasting benchmarks on InnoGames data.</div>
-        <div class="mc k">Preliminary result</div> <div class="mc v">In preliminary evaluation, TabPFN-TS beat analyst plans by 28% on one of three evaluated titles. Final thesis evaluation across all held-out origins is pending.</div>
-        <div class="mc k">Status &amp; limit</div>   <div class="mc v">In progress (submission Feb–Mar 2027, expected graduation Apr 2027); final statistical significance tests and full multi-title results are not yet finalized.</div>
+        <div class="mc k">Task</div>                 <div class="mc v">Evaluate whether local RAG text covariates improve 90-day daily game revenue forecasts (DAU × ARPDAU) over calendar baselines, LightGBM, and a three-month plan.</div>
+        <div class="mc k">My role</div>              <div class="mc v">Designed the pre-frozen study protocol, built the local wiki-RAG extraction pipeline, and ran the foundation-model and control benchmarks on InnoGames data.</div>
+        <div class="mc k">Result (test run)</div>    <div class="mc v">H1 holds on 1 of 6 tests: TabPFN-TS beat the 3M plan by 2.74 points (~28% lower relative error, p = 0.001) and LightGBM by 3.19 points (p &lt; 0.001) on one of three games. H2 passes 0 of 24 text tests against shuffled and name-only controls.</div>
+        <div class="mc k">Status &amp; limit</div>   <div class="mc v">Evaluation complete (submission Feb 2027, expected graduation Apr 2027). Limits: three games from one company, 24 overlapping test origins per game, incomplete wiki coverage on two titles, and no confirmed dev-period superiority over LightGBM.</div>
       </div>
 
-      <div class="feat-foot">M.Sc. thesis · Leuphana University Lüneburg · supervisors Dr. Debayan Banerjee and Jonas Scharfenberger · In progress (preliminary evaluation)</div>
+      <div class="feat-foot">M.Sc. thesis · Leuphana University Lüneburg · supervisors Dr. Debayan Banerjee and Jonas Scharfenberger · Evaluation complete</div>
 
-      <a href="/projects/text-informed-forecasting.html" class="btn-repos feat-link">View full study design &amp; methods →</a>
+      <a href="/projects/text-informed-forecasting.html" class="btn-repos feat-link">View full results &amp; methods →</a>
     </div>
 
     <div class="diagram-panel">
       <div class="diagram-cap">
-        <span>Fig. 2 · Forecast comparison and text evaluation</span>
+        <span>Fig. 2 · Completed H1 and H2 evaluation pipeline</span>
         
       </div>
-      <svg viewBox="0 0 480 420" style="width:100%;height:auto;" aria-label="The upper branch compares TabPFN-TS and Chronos-3 using history and calendar features. The lower branch filters historical wiki pages, compares five retrieval variants and verifies local model answers with quotes and two judges. Four alternative paths pass verified information to the ARPDAU forecast in TabPFN-TS. The selected path is compared with three controls on scheduled activity days.">
+      <svg viewBox="0 0 480 420" style="width:100%;height:auto;" aria-label="The upper branch compares frozen TabPFN-TS and Chronos-3 using history and calendar features against the 3M plan and LightGBM across 24 held-out test origins per game. The lower branch filters historical wiki pages, compares six retrieval variants, extracts dated details with qwen3.8:27b (checked post-hoc by gemma4:31b), and passes information through five text paths (four into TabPFN-TS and scripted statements into Chronos-3) tested over all 90 forecast days against three controls.">
         <defs>
           <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse">
             <path d="M20 0L0 0 0 20" fill="none" stroke="#CFCFC7" stroke-width="0.4"/>
@@ -1355,15 +1355,15 @@
         <!-- Upper branch: H1 -->
         <rect x="14" y="16" width="136" height="42" fill="#F4F4F1" stroke="#15171A" stroke-width="1"/>
         <text x="82" y="34" font-family="IBM Plex Mono,monospace" font-size="8.5" font-weight="600" fill="#15171A" text-anchor="middle">HISTORY + CALENDAR</text>
-        <text x="82" y="48" font-family="IBM Plex Mono,monospace" font-size="6.8" fill="#656A71" text-anchor="middle">no text</text>
+        <text x="82" y="48" font-family="IBM Plex Mono,monospace" font-size="6.6" fill="#656A71" text-anchor="middle">no text · 28 dev / 24 test</text>
 
         <rect x="172" y="16" width="138" height="42" fill="#F4F4F1" stroke="#15171A" stroke-width="1"/>
         <text x="241" y="34" font-family="IBM Plex Mono,monospace" font-size="8" font-weight="600" fill="#15171A" text-anchor="middle">TabPFN-TS · Chronos-3</text>
-        <text x="241" y="48" font-family="IBM Plex Mono,monospace" font-size="6.8" fill="#656A71" text-anchor="middle">frozen forecasters</text>
+        <text x="241" y="48" font-family="IBM Plex Mono,monospace" font-size="6.6" fill="#656A71" text-anchor="middle">frozen forecasters</text>
 
         <rect x="332" y="16" width="134" height="42" style="fill:oklch(0.42 0.14 252)" stroke="#15171A" stroke-width="1"/>
         <text x="399" y="34" font-family="IBM Plex Mono,monospace" font-size="8.5" font-weight="600" fill="#F4F4F1" text-anchor="middle">H1 · 90-DAY TEST</text>
-        <text x="399" y="48" font-family="IBM Plex Mono,monospace" font-size="6.8" fill="#F4F4F1" text-anchor="middle">vs plan &amp; baselines</text>
+        <text x="399" y="48" font-family="IBM Plex Mono,monospace" font-size="6.6" fill="#F4F4F1" text-anchor="middle">1/6 holds (TabPFN-TS)</text>
 
         <path d="M150 37L172 37" stroke="#15171A" stroke-width="1" fill="none" marker-end="url(#arr)"/>
         <path d="M310 37L332 37" stroke="#15171A" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
@@ -1374,38 +1374,38 @@
         <!-- Lower branch: Stage 2 -->
         <rect x="14" y="88" width="452" height="44" fill="#F4F4F1" stroke="#15171A" stroke-width="1"/>
         <text x="240" y="106" font-family="IBM Plex Mono,monospace" font-size="8.5" font-weight="600" fill="#15171A" text-anchor="middle">WIKI SNAPSHOT (PREVIOUS-DAY CUTOFF)</text>
-        <text x="240" y="121" font-family="IBM Plex Mono,monospace" font-size="6.8" fill="#656A71" text-anchor="middle">relevant sections · language filter · JEV-9B (12 categories, instance/type)</text>
+        <text x="240" y="121" font-family="IBM Plex Mono,monospace" font-size="6.4" fill="#656A71" text-anchor="middle">~1,900 filtered EN pages · JEV-9B sort (12 families)</text>
 
         <path d="M240 132L240 150" stroke="#15171A" stroke-width="1" fill="none" marker-end="url(#arr)"/>
 
-        <!-- Stage 3: 5 retrieval variants -->
+        <!-- Stage 3: 6 retrieval variants -->
         <rect x="14" y="150" width="452" height="50" fill="#F4F4F1" stroke="#15171A" stroke-width="1"/>
-        <text x="240" y="168" font-family="IBM Plex Mono,monospace" font-size="8.5" font-weight="600" fill="#15171A" text-anchor="middle">FIVE RETRIEVAL VARIANTS</text>
-        <text x="240" y="182" font-family="IBM Plex Mono,monospace" font-size="6.6" fill="#656A71" text-anchor="middle">BM25 | bge-m3 | RRF hybrid | hybrid + reranker | hybrid + Qwen context</text>
-        <text x="240" y="194" font-family="IBM Plex Mono,monospace" font-size="6.5" fill="#075593" text-anchor="middle">select by Recall@6 · report nDCG@6 · up to 6 passages</text>
+        <text x="240" y="168" font-family="IBM Plex Mono,monospace" font-size="8.5" font-weight="600" fill="#15171A" text-anchor="middle">SIX RETRIEVAL VARIANTS</text>
+        <text x="240" y="182" font-family="IBM Plex Mono,monospace" font-size="6.4" fill="#656A71" text-anchor="middle">BM25 | bge-m3 | RRF | rerank | context | creation date</text>
+        <text x="240" y="194" font-family="IBM Plex Mono,monospace" font-size="6.3" fill="#075593" text-anchor="middle">chosen per game: Recall@6 0.47–0.58 (held-out runs)</text>
 
         <path d="M240 200L240 218" stroke="#15171A" stroke-width="1" fill="none" marker-end="url(#arr)"/>
 
-        <!-- Stage 3: Readers & judges -->
+        <!-- Stage 3: Reader & post-hoc judge -->
         <rect x="14" y="218" width="452" height="50" fill="#F4F4F1" stroke="#15171A" stroke-width="1"/>
-        <text x="240" y="236" font-family="IBM Plex Mono,monospace" font-size="8.5" font-weight="600" fill="#15171A" text-anchor="middle">STRUCTURED ANSWERS · READERS &amp; JUDGES</text>
-        <text x="240" y="250" font-family="IBM Plex Mono,monospace" font-size="6.6" fill="#656A71" text-anchor="middle">qwen3.8:27b (primary) · gemma4:31b (check) · JEV-9B passage scores</text>
-        <text x="240" y="262" font-family="IBM Plex Mono,monospace" font-size="6.5" fill="#075593" text-anchor="middle">verbatim quote check → two rotating judges → accepted Qwen answer</text>
+        <text x="240" y="236" font-family="IBM Plex Mono,monospace" font-size="8.5" font-weight="600" fill="#15171A" text-anchor="middle">LOCAL READER &amp; POST-HOC JUDGE</text>
+        <text x="240" y="250" font-family="IBM Plex Mono,monospace" font-size="6.4" fill="#656A71" text-anchor="middle">qwen3.8:27b reader · date-based edition check · ridge lift</text>
+        <text x="240" y="262" font-family="IBM Plex Mono,monospace" font-size="6.3" fill="#075593" text-anchor="middle">gemma4:31b judge post-hoc · 100% stated, 80% all three</text>
 
         <path d="M240 268L240 286" stroke="#15171A" stroke-width="1" fill="none" marker-end="url(#arr)"/>
 
-        <!-- Stage 4: 4 paths -->
+        <!-- Stage 4: 5 paths -->
         <rect x="14" y="286" width="452" height="50" fill="#F4F4F1" stroke="#15171A" stroke-width="1"/>
-        <text x="240" y="304" font-family="IBM Plex Mono,monospace" font-size="8.5" font-weight="600" fill="#15171A" text-anchor="middle">FOUR ALTERNATIVE TEXT PATHS</text>
-        <text x="240" y="318" font-family="IBM Plex Mono,monospace" font-size="6.6" fill="#656A71" text-anchor="middle">Column | Embedding columns | Trained ridge adapter | KV cache edit</text>
-        <text x="240" y="330" font-family="IBM Plex Mono,monospace" font-size="6.5" fill="#075593" text-anchor="middle">selected path + expanded baseline → TabPFN-TS ARPDAU · DAU unchanged</text>
+        <text x="240" y="304" font-family="IBM Plex Mono,monospace" font-size="8.5" font-weight="600" fill="#15171A" text-anchor="middle">FIVE TEXT PATHS (ALL 90 DAYS)</text>
+        <text x="240" y="318" font-family="IBM Plex Mono,monospace" font-size="6.2" fill="#656A71" text-anchor="middle">Column | Embeddings | Ridge adapter | KV cache | Chronos-3 statements</text>
+        <text x="240" y="330" font-family="IBM Plex Mono,monospace" font-size="6.3" fill="#075593" text-anchor="middle">ARPDAU (+ DAU on world starts) · 24 setups across 3 games</text>
 
         <path d="M240 336L240 354" stroke="#15171A" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
 
         <!-- Stage 5: H2 -->
         <rect x="14" y="354" width="452" height="48" style="fill:oklch(0.42 0.14 252)" stroke="#15171A" stroke-width="1"/>
-        <text x="240" y="373" font-family="IBM Plex Mono,monospace" font-size="8.5" font-weight="600" fill="#F4F4F1" text-anchor="middle">H2 · ACTIVITY DAYS WITHIN FORECAST DAYS 1–30</text>
-        <text x="240" y="389" font-family="IBM Plex Mono,monospace" font-size="6.8" fill="#F4F4F1" text-anchor="middle">vs no text / activity identity (name code) / shuffled answers (3 seeds)</text>
+        <text x="240" y="373" font-family="IBM Plex Mono,monospace" font-size="8.5" font-weight="600" fill="#F4F4F1" text-anchor="middle">H2 · TEXT CLAIM OVER 90 FORECAST DAYS</text>
+        <text x="240" y="389" font-family="IBM Plex Mono,monospace" font-size="6.5" fill="#F4F4F1" text-anchor="middle">0/24 pass vs base, name-only &amp; shuffled placebo (3 seeds)</text>
       </svg>
     </div>
   </div>
