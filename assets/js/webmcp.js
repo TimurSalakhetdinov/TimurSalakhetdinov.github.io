@@ -26,7 +26,7 @@
   var DATA = {
     profile: {
       name: 'Timur Salakhetdinov',
-      headline: 'Data Analyst | BI, Forecasting & Applied AI',
+      headline: 'Data Analyst · BI, Forecasting & Applied AI',
       summary: 'Data Analyst in Hamburg. Power BI, Python forecasting and applied AI. Available for full-time roles in Germany from May 2027.',
       currentRole: 'Working Student, Analytics at InnoGames (Hamburg, hybrid), since November 2025',
       education: 'M.Sc. Management & Data Science, Leuphana Universität Lüneburg (2024–27, expected March 2027), GPA 1.9 (German scale, 1.0 = best), Deutschlandstipendium scholar',
