@@ -35,6 +35,10 @@ DATE_RULES = {
         (r'(<div class="mk">Letzte Aktualisierung</div><div class="mv">)[^<]*(</div>)', de),
         (r'(· zuletzt bearbeitet am )[^<]*(</span>)', de),
     ],
+    "de/index.html": [
+        (r'(<div class="mk">Letzte Aktualisierung</div><div class="mv">)[^<]*(</div>)', de),
+        (r'(· zuletzt bearbeitet am )[^<]*(</span>)', de),
+    ],
 }
 
 for path, date_rules in DATE_RULES.items():

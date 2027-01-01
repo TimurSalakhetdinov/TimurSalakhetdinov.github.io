@@ -79,7 +79,7 @@ jobs:
           # commit is pushed. Give the main ref a minute to show that commit
           # before treating the error as final.
           FAILURE_CONFIRM_SECONDS = 60
-          DATE_FILES = {"index.html", "de.html"}
+          DATE_FILES = {"index.html", "de.html", "de/index.html"}
           DATE_LINE = re.compile(
               "(Last revision|Letzte Aktualisierung|last edited|zuletzt bearbeitet|"
               "TS \u00b7 \\d{4}|\u00a9 timur salakhetdinov \u00b7 \\d{4})"
