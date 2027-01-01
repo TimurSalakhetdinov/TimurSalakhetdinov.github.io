@@ -18,17 +18,18 @@ main.thesis-page{max-width:1120px;width:100%;box-sizing:border-box;overflow-x:cl
 .tp-kpi--accent .tp-kpi-v{color:#075593}
 .tp-kpi-d{font-size:14px;line-height:1.45;color:#485159;margin:0}
 
-/* Tabs */
-.tp-tabs{display:flex;gap:4px;border-bottom:1px solid #CFCFC7;margin:0 0 28px;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-.tp-tab{appearance:none;background:transparent;border:0;border-bottom:2px solid transparent;padding:12px 16px;margin-bottom:-1px;font:12.5px/1.3 Mono,'IBM Plex Mono',monospace;color:#626B71;cursor:pointer;white-space:nowrap;flex:0 0 auto;transition:color .15s,border-color .15s}
-.tp-tab:hover{color:#15171A}
-.tp-tab[aria-selected="true"]{color:#075593;border-bottom-color:#075593;font-weight:500}
-.tp-tab:focus-visible{outline:2px solid #075593;outline-offset:-2px}
+/* Jump navigation (single-page scroll) */
+html{scroll-behavior:auto}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.tp-jump{display:flex;flex-wrap:wrap;gap:6px 20px;border-bottom:1px solid #CFCFC7;padding:0 0 12px;margin:0 0 8px;max-width:100%}
+.tp-jump a{font:12px/1.4 Mono,'IBM Plex Mono',monospace;color:#626B71;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.tp-jump a:hover,.tp-jump a:focus-visible{color:#075593;border-bottom-color:#075593;outline:none}
 
-/* Panels (override project.css section grid strictly inside .thesis-page) */
-main.thesis-page section.tp-panel{display:block;scroll-margin-top:88px;padding:0 0 36px;margin-bottom:32px;border-bottom:1px solid #D1D4CE;min-width:0}
-html.tp-js main.thesis-page section.tp-panel{border-bottom:0;margin-bottom:0;padding-bottom:8px}
-html.tp-js main.thesis-page section.tp-panel[hidden]{display:none}
+/* Continuous vertical sections (override project.css section grid strictly inside .thesis-page) */
+main.thesis-page section.tp-panel{display:block;scroll-margin-top:84px;padding:40px 0;margin:0;border-top:1px solid #D1D4CE;min-width:0}
+main.thesis-page section.tp-panel:first-of-type{border-top:0;padding-top:26px}
+main.thesis-page section.tp-panel:last-of-type{padding-bottom:24px}
+.tp-sec-k{font:11px/1.4 Mono,'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#075593;margin:0 0 6px;display:block}
 main.thesis-page section.tp-panel p{max-width:74ch;margin:0 0 14px;font-size:16px;line-height:1.65;color:#202426}
 main.thesis-page section.tp-panel p:last-child{margin-bottom:0}
 .tp-h2{font:400 28px/1.2 Serif,Georgia,serif;color:#15171A;margin:0 0 10px}
@@ -46,6 +47,7 @@ main.thesis-page section.tp-panel p:last-child{margin-bottom:0}
 .tp-note{background:#EEEEE9;border-left:3px solid #075593;padding:14px 18px;margin:0 0 22px;font-size:15px;line-height:1.55;color:#202426;max-width:78ch}
 .tp-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 20px}
 .tp-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 22px}
+.tp-grid-3-lim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 20px}
 .tp-card{background:#FBFBF9;border:1px solid #D1D4CE;border-radius:2px;padding:16px 18px;min-width:0}
 .tp-card-k{font:11px/1.4 Mono,'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#626B71;margin:0 0 6px}
 .tp-card-v{font:400 22px/1.25 Serif,Georgia,serif;color:#15171A;margin:0 0 6px}
@@ -78,12 +80,15 @@ main.thesis-page section.tp-panel p:last-child{margin-bottom:0}
 
 /* Responsive */
 @media(max-width:860px){
-  .tp-kpis,.tp-dual,.tp-grid-3{grid-template-columns:1fr}
+  .tp-kpis,.tp-dual,.tp-grid-3,.tp-grid-3-lim{grid-template-columns:1fr}
   .tp-grid-2{grid-template-columns:1fr}
 }
 @media(max-width:650px){
   html,body{overflow-x:clip}
   main.thesis-page{padding-top:28px;padding-left:16px;padding-right:16px}
+  main.thesis-page section.tp-panel{padding:30px 0}
+  main.thesis-page section.tp-panel:first-of-type{padding-top:20px}
+  .tp-jump{gap:4px 14px;padding-bottom:10px}
   .tp-kpi{padding:14px 16px}
   .tp-kpi-v{font-size:30px}
   .tp-fig{padding:12px}
@@ -91,9 +96,6 @@ main.thesis-page section.tp-panel p:last-child{margin-bottom:0}
   .tp-bar-row{grid-template-columns:1fr auto;gap:6px 10px}
   .tp-track{grid-column:1 / -1;order:3}
   .tp-h2{font-size:24px}
-}
-@media(prefers-reduced-motion:reduce){
-  .tp-tab{transition:none}
 }
 </style></head>
 <body>
@@ -144,15 +146,16 @@ main.thesis-page section.tp-panel p:last-child{margin-bottom:0}
 <div class="tp-kpi"><span class="tp-kpi-k">RQ3 · Lokales Lesemodell</span><div class="tp-kpi-v">80 %</div><p class="tp-kpi-d">100 % der Werte stehen auf der Seite (n&nbsp;=&nbsp;30), 80 % richtig zugeordnet. Recall@6: 0,47–0,58.</p></div>
 </div>
 
-<div class="tp-tabs" role="tablist" aria-label="Abschnitte">
-<button class="tp-tab" type="button" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true">Überblick</button>
-<button class="tp-tab" type="button" role="tab" id="tab-rq1" aria-controls="rq1" aria-selected="false">RQ1 · Genauigkeit</button>
-<button class="tp-tab" type="button" role="tab" id="tab-rq2" aria-controls="rq2" aria-selected="false">RQ2 · Text-Kovariaten</button>
-<button class="tp-tab" type="button" role="tab" id="tab-rq3" aria-controls="rq3" aria-selected="false">RQ3 · Text-Agent</button>
-<button class="tp-tab" type="button" role="tab" id="tab-limits" aria-controls="limits" aria-selected="false">Grenzen & Ausblick</button>
-</div>
+<nav class="tp-jump" aria-label="Zu Abschnitt springen">
+<a href="#overview">01 · Überblick</a>
+<a href="#rq1">02 · RQ1 Genauigkeit</a>
+<a href="#rq2">03 · RQ2 Text-Kovariaten</a>
+<a href="#rq3">04 · RQ3 Text-Agent</a>
+<a href="#limits">05 · Grenzen & Ausblick</a>
+</nav>
 
-<section class="tp-panel" id="overview" role="tabpanel" aria-labelledby="tab-overview">
+<section class="tp-panel" id="overview">
+  <span class="tp-sec-k">01 · Überblick</span>
   <h2 class="tp-h2">Ergebnis auf einen Blick</h2>
   <p class="tp-lede">Im gehaltenen Testzeitraum (24 monatliche Startzeitpunkte je Spiel, August 2024 bis Juli 2026) verbessert ein eingefrorenes Foundation-Modell die 90-Tage-Prognose bei genau einem von drei Spielen. Automatisch aus internen Wiki-Seiten erzeugte Textmerkmale helfen in keiner der 24 kontrollierten Zellen über Placebo und Namenskontrolle hinaus.</p>
   <figure class="tp-fig">
@@ -215,7 +218,8 @@ main.thesis-page section.tp-panel p:last-child{margin-bottom:0}
   </div>
 </section>
 
-<section class="tp-panel" id="rq1" role="tabpanel" aria-labelledby="tab-rq1">
+<section class="tp-panel" id="rq1">
+  <span class="tp-sec-k">02 · RQ1 · Prognosegenauigkeit</span>
   <h2 class="tp-h2">Prognosegenauigkeit gegen die stärksten Referenzen</h2>
   <p class="tp-lede">Beide Modelle prognostizieren DAU und ARPDAU getrennt über 90 Tage (Umsatz = Produkt der Mediane). H1 verlangt mindestens 2,0 Prozentpunkte weniger Plan-to-date-Fehler als 3M-Plan und LightGBM, niedrigeren täglichen MASE und Holm-korrigiertes p < 0,05.</p>
   <figure class="tp-fig">
@@ -367,7 +371,8 @@ main.thesis-page section.tp-panel p:last-child{margin-bottom:0}
   </details>
 </section>
 
-<section class="tp-panel" id="rq2" role="tabpanel" aria-labelledby="tab-rq2">
+<section class="tp-panel" id="rq2">
+  <span class="tp-sec-k">03 · RQ2 · Text-Kovariaten</span>
   <h2 class="tp-h2">Helfen Wiki-Textmerkmale über ein Placebo hinaus?</h2>
   <p class="tp-lede">Fünf Wege übergeben Wiki-Informationen an die eingefrorenen Modelle (TabPFN-TS: Spalten, PCA-Embeddings, Ridge-Adapter, KV-Cache-Edit; Chronos-3: geskriptete Textaussagen). Jede der 24 Zellen (3 Spiele × 4 Aktivitätsarten × 2 Modelle) läuft gegen vertauschtes Placebo, Namenskontrolle und Basis ohne Text.</p>
   <div class="tp-dual">
@@ -589,7 +594,8 @@ main.thesis-page section.tp-panel p:last-child{margin-bottom:0}
   <p>In 17 von 24 Zellen verschlechtert Text den mittleren Fehler gegenüber der Basis ohne Text (5 Zellen >2 SE schlechter beim täglichen MASE). Der größte Ausreißer tritt bei Spiel A (Aktion im Event) auf: Ein KV-Cache-Edit (Faktor 1,8, λ = 0,5) erhöht den MASE um +1,878 (SE 1,021), ausgelöst durch eine einzelne ungewöhnliche Vorläufer-Edition (5,1× Basis-ARPDAU). Auch ein Diagnosetest mit dem wahren Lift erreicht die Erkennungsgrenze nur in 5 von 12 Zellen.</p>
 </section>
 
-<section class="tp-panel" id="rq3" role="tabpanel" aria-labelledby="tab-rq3">
+<section class="tp-panel" id="rq3">
+  <span class="tp-sec-k">04 · RQ3 · Text-Agent</span>
   <h2 class="tp-h2">Wie zuverlässig arbeitet die lokale Text-Pipeline?</h2>
   <p class="tp-lede">Ein lokaler Reader (qwen3.8:27b, Temperatur 0) extrahiert datierte Angaben aus bis zu 6 abgerufenen Wiki-Passagen je Lauf; gemma4:31b prüft nachgelagert (44.221 Aufrufe im Testzeitraum). Geprüft wurden 30 zufällig gezogene Detailangaben (10 je Spiel).</p>
   <div class="tp-bars">
@@ -606,11 +612,12 @@ main.thesis-page section.tp-panel p:last-child{margin-bottom:0}
   <p>Gewählte Suchvarianten waren Fusion mit Reranking (Spiel A und C) sowie BM25 (Spiel B); bei Spiel B erreichte Fusion mit Erstelldatum jedoch höheres Recall@6 (0,680; +0,10 vs. BM25). Die Übereinstimmung des Modell-Bewerters (gemma4:31b, 20 Passagen je Spiel) mit manuellen Labels schwankte stark: κ = 0,23 (Spiel A), 0,91 (Spiel B) und 0,76 (Spiel C).</p>
 </section>
 
-<section class="tp-panel" id="limits" role="tabpanel" aria-labelledby="tab-limits">
+<section class="tp-panel" id="limits">
+  <span class="tp-sec-k">05 · Protokoll & Grenzen</span>
   <h2 class="tp-h2">Protokoll, Grenzen & künftige Forschung</h2>
   <div class="tp-note"><strong>Protokoll & Reproduzierbarkeit:</strong> Alle Setups, Entscheidungsregeln, Seeds, Prompts, Modell- und Paketversionen, Datenmanifest und Code wurden vor der Testauswertung mit einem SHA-256-Hash eingefroren und aus einem sauberen Repository-Stand ausgeführt. Es werden nur aggregierte Kennzahlen verwendet (keine personenbezogenen Daten); alle LLM- und Prognosemodelle laufen lokal mit festen Versionen. Die kommerzielle interne Nutzung der TabPFN-3.5-Gewichte erfordert eine Lizenz von Prior Labs, während Chronos-3 unter Apache 2.0 steht.</div>
   <h3 class="tp-subh">Grenzen der Studie (Abschnitt 7.4)</h3>
-  <div class="tp-grid-2">
+  <div class="tp-grid-3-lim">
     <div class="tp-card"><p><strong>Umfang und Teststärke:</strong> Drei Online-Strategiespiele eines Unternehmens mit je 24 Testzeiträumen; ein Texteffekt unterhalb der kleinsten nachweisbaren Lücke für ein Spiel und eine Aktivitätsart kann unerkannt bleiben.</p></div>
 <div class="tp-card"><p><strong>Überlappende Testfenster:</strong> Die 90-Tage-Fenster aufeinanderfolgender Startzeitpunkte überlappen sich; beide Haupttests nutzen daher ein Block-Bootstrap mit Blöcken aufeinanderfolgender Zeitpunkte.</p></div>
 <div class="tp-card"><p><strong>Auswahltest bei Spiel C:</strong> Bei Spiel C stützt sich der Prognosebefund allein auf den Testzeitraum, da der Auswahltest im Entwicklungszeitraum für kein Setup einen Vorteil gegenüber LightGBM bestätigt.</p></div>
@@ -636,57 +643,6 @@ main.thesis-page section.tp-panel p:last-child{margin-bottom:0}
 <p class="page-byline">Timur Salakhetdinov · <time datetime="2026-09-27">Veröffentlicht am 27. September 2026</time> · <time datetime="2027-01-01">Aktualisiert am 1. Januar 2027</time></p>
 </main>
 <footer><span>© Timur Salakhetdinov</span><a href="/de#contact">Kontakt</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
-<script>
-(function(){
-  var root = document.documentElement;
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tp-tab'));
-  var panels = Array.prototype.slice.call(document.querySelectorAll('.tp-panel'));
-  if (!tabs.length || !panels.length) return;
-  root.classList.add('tp-js');
-  function activate(id, pushHash){
-    var found = false;
-    panels.forEach(function(p){
-      var match = p.id === id;
-      if (match) found = true;
-      p.hidden = !match;
-    });
-    if (!found) {
-      id = panels[0].id;
-      panels.forEach(function(p, i){ p.hidden = i !== 0; });
-    }
-    tabs.forEach(function(t){
-      var active = t.getAttribute('aria-controls') === id;
-      t.setAttribute('aria-selected', active ? 'true' : 'false');
-      t.tabIndex = active ? 0 : -1;
-    });
-    if (pushHash && history.replaceState) {
-      history.replaceState(null, '', '#' + id);
-    }
-  }
-  tabs.forEach(function(tab, idx){
-    tab.addEventListener('click', function(){
-      activate(tab.getAttribute('aria-controls'), true);
-    });
-    tab.addEventListener('keydown', function(e){
-      var next = null;
-      if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
-      else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
-      else if (e.key === 'Home') next = 0;
-      else if (e.key === 'End') next = tabs.length - 1;
-      if (next !== null) {
-        e.preventDefault();
-        tabs[next].focus();
-        activate(tabs[next].getAttribute('aria-controls'), true);
-      }
-    });
-  });
-  var initial = (location.hash || '').replace(/^#/, '');
-  activate(initial || panels[0].id, false);
-  if (initial && document.getElementById(initial)) {
-    window.scrollTo(0, 0);
-  }
-})();
-</script>
 <script defer="" src="/assets/js/site-nav.js"></script>
 <script async="" data-goatcounter="https://timursalakhetdinov.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
 </body>
